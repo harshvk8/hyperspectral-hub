@@ -1,1 +1,6 @@
 @import 'tailwindcss';
+
+/* Soften the basemap so the observation footprints stand out. */
+.map-tiles {
+  filter: grayscale(0.85) contrast(0.92) brightness(1.04);
+}
