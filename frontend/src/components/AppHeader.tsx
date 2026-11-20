@@ -1,3 +1,4 @@
+import { AccountButton } from '@/components/AccountButton'
 import { LogoMark } from '@/components/LogoMark'
 
 export function AppHeader() {
@@ -9,9 +10,9 @@ export function AppHeader() {
         <p className="hidden text-sm text-slate-400 md:block">
           One search across hyperspectral archives
         </p>
-        <span className="ml-auto shrink-0 rounded-full border border-amber-300/40 bg-amber-300/10 px-2.5 py-1 text-xs font-medium text-amber-200">
-          Sample data
-        </span>
+        <div className="ml-auto shrink-0">
+          <AccountButton />
+        </div>
       </div>
       {/* A strip of spectral colours, from violet to red. */}
       <div

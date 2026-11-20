@@ -1,8 +1,14 @@
 import { useId, type ReactNode } from 'react'
+import { PlaceSearch } from '@/components/PlaceSearch'
 import type { ExampleLocation } from '@/data/exampleLocations'
 import { EXAMPLE_LOCATIONS } from '@/data/exampleLocations'
 import { SENSOR_COLORS, SENSORS } from '@/data/sensors'
-import type { SearchForm } from '@/hooks/useSearchForm'
+import {
+  MAX_RADIUS_KM,
+  MIN_RADIUS_KM,
+  RADIUS_STEP_KM,
+  type SearchForm,
+} from '@/hooks/useSearchForm'
 
 const controlClass =
   'block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 ' +
@@ -21,13 +27,18 @@ interface SearchPanelProps {
 }
 
 export function SearchPanel({ form, onPickExample, onReset, className = '' }: SearchPanelProps) {
-  const { values, errors, query, canReset, update, toggleSensor } = form
+  const { values, errors, query, canReset, update, toggleSensor, setLocation } = form
   const radiusId = useId()
   const hasLocation = query.location !== null
 
   return (
     <section aria-labelledby="search-heading" className={`bg-white p-4 ${className}`}>
-      <h2 id="search-heading" className="text-base font-semibold text-slate-900">
+      <PlaceSearch
+        location={query.location}
+        onFound={(place) => setLocation(place.center, place.radiusKm)}
+      />
+
+      <h2 id="search-heading" className="mt-5 text-base font-semibold text-slate-900">
         Search observations
       </h2>
       <p className="mt-1 text-sm text-slate-600">
@@ -75,9 +86,9 @@ export function SearchPanel({ form, onPickExample, onReset, className = '' }: Se
             <input
               id={radiusId}
               type="range"
-              min={10}
-              max={500}
-              step={10}
+              min={MIN_RADIUS_KM}
+              max={MAX_RADIUS_KM}
+              step={RADIUS_STEP_KM}
               value={values.radiusKm}
               disabled={!hasLocation}
               onChange={(event) => update('radiusKm', Number(event.target.value))}

@@ -26,9 +26,10 @@ A later goal is simple previews, so a researcher can judge whether a scene is re
 
 ## What works today
 
-- Search around a latitude and longitude, typed or picked by clicking the map, within a chosen radius.
+- Search around a place within a chosen radius. Type its name in the search bar, enter a latitude and longitude, or click the map.
 - Filter by collection date, sensor, spatial resolution and spectral resolution.
 - See the matches as a list and as footprints on the map. Select one to see its five features.
+- Log in or create an account from the Account button. For now accounts are kept only in your browser, because the backend does not exist yet.
 - Works from a laptop down to a phone.
 
 The records are **sample data**. The places, dates and scenes are made up, while the instrument properties (bands, wavelength range, pixel size) follow the real sensors. The preview slot on each result is a placeholder for now.
@@ -65,4 +66,4 @@ Open http://localhost:5173 and try one of the example locations, such as Cuprite
 
 ## Credits and license
 
-Basemap © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. Released under the [MIT License](LICENSE).
+Basemap and place search © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, with place search by [Nominatim](https://nominatim.org). Released under the [MIT License](LICENSE).

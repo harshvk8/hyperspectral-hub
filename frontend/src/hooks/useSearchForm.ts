@@ -4,6 +4,11 @@ import type { Coordinates, SearchQuery } from '@/types/observation'
 
 export const DEFAULT_RADIUS_KM = 100
 
+/** The search radius slider's range and step. */
+export const MIN_RADIUS_KM = 10
+export const MAX_RADIUS_KM = 500
+export const RADIUS_STEP_KM = 10
+
 /** What the user has typed or picked. Text stays as text so half-typed input survives. */
 export interface SearchFormValues {
   lat: string
@@ -41,6 +46,13 @@ function parseCoordinate(text: string, limit: number): number | null {
   if (!NUMBER_PATTERN.test(trimmed)) return null
   const value = Number(trimmed)
   return Math.abs(value) <= limit ? value : null
+}
+
+/** Rounds a radius to the slider's step and keeps it within the slider's range. */
+function toSliderRadius(km: number): number {
+  if (!Number.isFinite(km)) return DEFAULT_RADIUS_KM
+  const rounded = Math.round(km / RADIUS_STEP_KM) * RADIUS_STEP_KM
+  return Math.min(MAX_RADIUS_KM, Math.max(MIN_RADIUS_KM, rounded))
 }
 
 /** Turns the raw form into a query. Half-typed or invalid coordinates simply mean "no location". */
@@ -92,7 +104,7 @@ export function useSearchForm() {
       ...current,
       lat: location.lat.toFixed(4),
       lon: location.lon.toFixed(4),
-      radiusKm: radiusKm ?? current.radiusKm,
+      radiusKm: radiusKm === undefined ? current.radiusKm : toSliderRadius(radiusKm),
     }))
   }, [])
 

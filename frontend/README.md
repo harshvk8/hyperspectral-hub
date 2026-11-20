@@ -29,13 +29,17 @@ src/
 ├── index.css                 # Tailwind import and global styles
 ├── pages/
 │   └── HomePage.tsx          # the main screen: filters, results and map
-├── components/               # AppHeader, SearchPanel, ResultsList, ObservationCard,
-│                             # ObservationMap, SensorBadge, LogoMark
+├── components/               # AppHeader, PlaceSearch, SearchPanel, ResultsList,
+│                             # ObservationCard, ObservationMap, SensorBadge, LogoMark,
+│                             # and the account pieces: AccountButton, AccountDialog, AuthForm
 ├── hooks/
 │   ├── useSearchForm.ts      # form state, validation, and the query it produces
-│   └── useObservationSearch.ts  # runs the query and tracks loading and errors
+│   ├── useObservationSearch.ts  # runs the query and tracks loading and errors
+│   └── useAccount.ts         # the signed-in account, or null
 ├── services/
-│   └── observations.ts       # searchObservations(): the only place data comes from
+│   ├── observations.ts       # searchObservations(): the only place observation data comes from
+│   ├── places.ts             # findPlace(): place names to coordinates, via OpenStreetMap
+│   └── auth.ts               # sign up, log in, log out (a browser-only stand-in for now)
 ├── data/                     # sample observations, sensor colours, example locations
 ├── types/
 │   └── observation.ts        # the data contract: Observation, SearchQuery, SearchResult
@@ -44,11 +48,15 @@ src/
 
 Import from `src` with the `@/` alias, for example `import { HomePage } from '@/pages/HomePage'`. It is declared in `tsconfig.app.json` and picked up by Vite through `resolve.tsconfigPaths`.
 
-## Sample data and the backend
+## Where the data comes from
 
-The interface gets its data from one function, `searchObservations` in [src/services/observations.ts](src/services/observations.ts). Today it filters the sample records in [src/data/sampleObservations.ts](src/data/sampleObservations.ts).
+The interface gets its observation data from one function, `searchObservations` in [src/services/observations.ts](src/services/observations.ts). Today it filters the sample records in [src/data/sampleObservations.ts](src/data/sampleObservations.ts).
 
 To connect a real backend, replace the body of that function with a request that returns `SearchResult[]`. [src/types/observation.ts](src/types/observation.ts) defines the shape, and nothing else in the interface needs to change. Scene footprints are polygons (corners as longitude and latitude, the GeoJSON order), because real scenes are tilted rather than axis-aligned boxes.
+
+Accounts work the same way. The Account button in the header opens a log-in dialog with a link to create an account, and [src/services/auth.ts](src/services/auth.ts) keeps the accounts in the browser's `localStorage` until the backend exists. Passwords are stored only as salted hashes, but this is not real security: anyone using that browser can read or change what is stored. To connect real accounts, replace the bodies of `signUp`, `logIn` and `logOut` with requests to the backend, and let the server keep the session in a cookie.
+
+The search bar sends the place name you type to OpenStreetMap's [Nominatim](https://nominatim.org) service, straight from the browser. Its [usage policy](https://operations.osmfoundation.org/policies/nominatim/) allows at most one request per second and does not allow search-as-you-type, so [src/services/places.ts](src/services/places.ts) searches only on Enter, spaces requests at least a second apart, and remembers answers. For heavier use, send these lookups through the backend or run your own Nominatim.
 
 Keep API tokens on the backend. Anything in frontend code, including `VITE_` environment variables, ends up in public JavaScript.
 
