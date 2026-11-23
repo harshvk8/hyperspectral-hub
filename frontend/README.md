@@ -1,6 +1,6 @@
 # Hyperspectral Hub: frontend
 
-The web interface for Hyperspectral Hub. A React 19 + TypeScript single-page app, built with Vite 8, styled with Tailwind CSS v4, and showing a Leaflet map on OpenStreetMap tiles. For what the project is and where it is going, see the [root README](../README.md).
+The web interface for Hyperspectral Hub. A React 19 + TypeScript single-page app, built with Vite 8, styled with Tailwind CSS v4, and showing a Leaflet map on OpenStreetMap tiles. Accounts run on Firebase Authentication. For what the project is and where it is going, see the [root README](../README.md).
 
 ## Getting started
 
@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-The dev server runs at http://localhost:5173. The map loads its tiles from the internet.
+The dev server runs at http://localhost:5173. The map loads its tiles from the internet. Accounts also need a Firebase project's settings in `.env.local`, as described under [Accounts](#accounts).
 
 | Command           | What it does                         |
 | ----------------- | ------------------------------------ |
@@ -27,6 +27,7 @@ src/
 ├── main.tsx                  # entry point
 ├── App.tsx                   # root component
 ├── index.css                 # Tailwind import and global styles
+├── vite-env.d.ts             # types for the settings in .env.local
 ├── pages/
 │   └── HomePage.tsx          # the main screen: filters, results and map
 ├── components/               # AppHeader, PlaceSearch, SearchPanel, ResultsList,
@@ -39,7 +40,7 @@ src/
 ├── services/
 │   ├── observations.ts       # searchObservations(): the only place observation data comes from
 │   ├── places.ts             # findPlace(): place names to coordinates, via OpenStreetMap
-│   └── auth.ts               # sign up, log in, log out (a browser-only stand-in for now)
+│   └── auth.ts               # sign up, log in (email or Google), log out, through Firebase
 ├── data/                     # sample observations, sensor colours, example locations
 ├── types/
 │   └── observation.ts        # the data contract: Observation, SearchQuery, SearchResult
@@ -54,10 +55,25 @@ The interface gets its observation data from one function, `searchObservations` 
 
 To connect a real backend, replace the body of that function with a request that returns `SearchResult[]`. [src/types/observation.ts](src/types/observation.ts) defines the shape, and nothing else in the interface needs to change. Scene footprints are polygons (corners as longitude and latitude, the GeoJSON order), because real scenes are tilted rather than axis-aligned boxes.
 
-Accounts work the same way. The Account button in the header opens a log-in dialog with a link to create an account, and [src/services/auth.ts](src/services/auth.ts) keeps the accounts in the browser's `localStorage` until the backend exists. Passwords are stored only as salted hashes, but this is not real security: anyone using that browser can read or change what is stored. To connect real accounts, replace the bodies of `signUp`, `logIn` and `logOut` with requests to the backend, and let the server keep the session in a cookie.
-
 The search bar sends the place name you type to OpenStreetMap's [Nominatim](https://nominatim.org) service, straight from the browser. Its [usage policy](https://operations.osmfoundation.org/policies/nominatim/) allows at most one request per second and does not allow search-as-you-type, so [src/services/places.ts](src/services/places.ts) searches only on Enter, spaces requests at least a second apart, and remembers answers. For heavier use, send these lookups through the backend or run your own Nominatim.
 
-Keep API tokens on the backend. Anything in frontend code, including `VITE_` environment variables, ends up in public JavaScript.
+Keep API tokens, such as NASA Earthdata credentials, on the backend. Anything in frontend code, including `VITE_` environment variables, ends up in public JavaScript. Firebase's web settings are the one exception, as explained under [Accounts](#accounts).
+
+## Accounts
+
+The Account button in the header opens a dialog for logging in or creating an account, with a Google account or with an email and password. [src/services/auth.ts](src/services/auth.ts) handles both through [Firebase Authentication](https://firebase.google.com/docs/auth), and it is the only file that talks to Firebase.
+
+To run accounts on your own copy, set up a Firebase project once:
+
+1. In the [Firebase console](https://console.firebase.google.com), create a project and register a web app with the `</>` icon.
+2. Under **Security → Authentication → Sign-in method**, switch on **Email/Password** and **Google**.
+3. Under **Authentication → Settings → Authorized domains**, check that `localhost` is listed. Projects created after 28 April 2025 don't include it by default, and Google sign-in fails without it.
+4. Copy `.env.example` to `.env.local`, fill in the four values from **Project settings → General → Your apps**, then restart `npm run dev`.
+
+Without these settings the app still runs, and the Account dialog says that accounts aren't set up.
+
+The values in `.env.local` are not secrets. Firebase [designs them to be public](https://firebase.google.com/docs/projects/api-keys): they only say which project to use, and they end up in the JavaScript sent to every visitor. Git ignores `.env.local` so each copy can use its own project.
+
+Google sign-in opens in a pop-up window rather than redirecting the page, because the redirect method [breaks in browsers that block third-party storage](https://firebase.google.com/docs/auth/web/redirect-best-practices) unless the site is served from Firebase Hosting. Firebase takes about 10 seconds to notice when someone closes the pop-up, so the form stays usable while it is open.
 
 > **Heads-up on folder names:** the repo-root `.gitignore` is a Python template, so git silently ignores any directory named `lib/`, `build/`, `dist/`, `var/`, `env/`, `target/` and a few others, at any depth. Use `utils/` rather than `lib/`, for example.

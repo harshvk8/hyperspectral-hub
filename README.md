@@ -29,7 +29,7 @@ A later goal is simple previews, so a researcher can judge whether a scene is re
 - Search around a place within a chosen radius. Type its name in the search bar, enter a latitude and longitude, or click the map.
 - Filter by collection date, sensor, spatial resolution and spectral resolution.
 - See the matches as a list and as footprints on the map. Select one to see its five features.
-- Log in or create an account from the Account button. For now accounts are kept only in your browser, because the backend does not exist yet.
+- Log in or create an account from the Account button, with a Google account or an email and password. Accounts run on Firebase Authentication.
 - Works from a laptop down to a phone.
 
 The records are **sample data**. The places, dates and scenes are made up, while the instrument properties (bands, wavelength range, pixel size) follow the real sensors. The preview slot on each result is a placeholder for now.
@@ -56,11 +56,13 @@ npm run dev
 
 Open http://localhost:5173 and try one of the example locations, such as Cuprite, Nevada. More commands are in [frontend/README.md](frontend/README.md).
 
+Accounts need a Firebase project, which takes a one-time setup described under [Accounts in frontend/README.md](frontend/README.md#accounts). Everything else works without it.
+
 ## Repository layout
 
 | Folder                | What it holds                                                      |
 | --------------------- | ------------------------------------------------------------------ |
-| [frontend/](frontend) | The web app: React, TypeScript, Vite, Tailwind CSS and Leaflet     |
+| [frontend/](frontend) | The web app: React, TypeScript, Vite, Tailwind CSS and Leaflet, with Firebase for accounts |
 | [backend/](backend)   | The Python backend. A folder only so far, no code yet              |
 | [docs/](docs)         | Images used in this README                                         |
 

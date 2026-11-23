@@ -9,8 +9,9 @@ interface AccountDialogProps {
 }
 
 /**
- * The dialog behind the Account button. Signed out, it shows the log-in form first, with a link
- * to create an account. Signed in, it shows which account is signed in.
+ * The dialog behind the Account button. Signed out, it shows the log-in form first (Google, or an
+ * email and password), with a link to create an account. Signed in, it shows which account is
+ * signed in.
  *
  * Mounting it opens it. It is the browser's modal <dialog>, which keeps focus inside, closes on
  * Escape, and puts focus back on the Account button when it closes.
@@ -51,10 +52,7 @@ export function AccountDialog({ onClose }: AccountDialogProps) {
             </p>
             <button
               type="button"
-              onClick={() => {
-                logOut()
-                close()
-              }}
+              onClick={() => void logOut().then(close)}
               className="mt-5 w-full rounded-md border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
             >
               Log out
