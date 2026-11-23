@@ -1,0 +1,138 @@
+"""The /api/search endpoint, with NASA's answers served from the saved records."""
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app.main import CLIENT_ID, app
+from tests.fake_nasa import FakeCmr
+
+CUPRITE = {"lat": 37.52, "lon": -117.23}
+
+# The fields of SearchResult in frontend/src/types/observation.ts.
+WEBSITE_FIELDS = {
+    "id",
+    "sensor",
+    "archive",
+    "place",
+    "collectedOn",
+    "footprint",
+    "pixelSizeM",
+    "bands",
+    "wavelengthNm",
+    "center",
+    "distanceKm",
+}
+
+# The saved scenes from Cuprite: 0, 23, 58, 60, 90 and 95 km away.
+CLOSEST_FIRST = [
+    "EMIT_L2A_RFL_002_20240325T223340",
+    "EMIT_L2A_RFL_002_20240325T223352",
+    "EMIT_L2A_RFL_002_20240325T223328",
+    "EMIT_L2A_RFL_001_20240329T205856_2408914_010",
+    "EMIT_L2A_RFL_001_20240402T192219_2409313_009",
+    "EMIT_L2A_RFL_001_20240325T223403_2408515_006",
+]
+
+NO_ANSWER = {"detail": "NASA's search service didn't answer. Try again in a minute."}
+
+
+def search(api_with, cmr, body):
+    with api_with(cmr) as api:
+        return api.post("/api/search", json=body)
+
+
+def test_results_have_the_websites_shape(api_with, cmr):
+    response = search(api_with, cmr, {"location": CUPRITE, "radiusKm": 100})
+    assert response.status_code == 200
+
+    result = response.json()[0]
+    assert set(result) == WEBSITE_FIELDS
+    assert result["id"] == "EMIT_L2A_RFL_002_20240325T223340"
+    assert result["sensor"] == "EMIT"
+    assert result["archive"] == "NASA Earthdata"
+    assert result["collectedOn"] == "2024-03-25"
+    assert len(result["footprint"]) == 4
+    assert all(len(corner) == 2 for corner in result["footprint"])
+    assert set(result["center"]) == {"lat", "lon"}
+    assert result["place"].endswith("° W")
+    assert (result["pixelSizeM"], result["bands"], result["wavelengthNm"]) == (60, 285, [380, 2500])
+    assert result["distanceKm"] == 0
+
+
+def test_results_come_closest_first(api_with, cmr):
+    results = search(api_with, cmr, {"location": CUPRITE, "radiusKm": 100}).json()
+    assert [result["id"] for result in results] == CLOSEST_FIRST
+
+
+def test_scenes_outside_the_radius_are_left_out(api_with, cmr):
+    # The fake answers the same whatever the radius, so this tests the backend's own check.
+    results = search(api_with, cmr, {"location": CUPRITE, "radiusKm": 50}).json()
+    assert [result["id"] for result in results] == CLOSEST_FIRST[:2]
+    assert all(result["distanceKm"] <= 50 for result in results)
+
+
+def test_dates_count_by_the_day_a_scene_was_collected(api_with, cmr):
+    # The fake answers the same whatever the dates, so this tests the backend's own check.
+    results = search(api_with, cmr, {"dateFrom": "2024-03-29", "dateTo": "2024-04-02"}).json()
+    assert [result["id"] for result in results] == [
+        "EMIT_L2A_RFL_001_20240402T192219_2409313_009",
+        "EMIT_L2A_RFL_001_20240329T205856_2408914_010",
+    ]
+
+
+def test_without_a_place_there_is_no_distance_and_newest_comes_first(api_with, cmr):
+    results = search(api_with, cmr, {}).json()
+    assert [result["distanceKm"] for result in results] == [None] * 6
+    dates = [result["collectedOn"] for result in results]
+    assert dates == sorted(dates, reverse=True)
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        {"sensors": ["PRISMA", "EnMAP"]},
+        {"maxPixelSizeM": 30},
+        {"minBands": 300},
+    ],
+)
+def test_filters_emit_cannot_meet_find_nothing_without_asking_nasa(api_with, cmr, body):
+    response = search(api_with, cmr, body)
+    assert response.status_code == 200
+    assert response.json() == []
+    assert cmr.requests == []
+
+
+def test_filters_emit_meets_still_search(api_with, cmr):
+    body = {"sensors": ["PRISMA", "EMIT"], "maxPixelSizeM": 60, "minBands": 285}
+    assert len(search(api_with, cmr, body).json()) == 6
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        {"location": {"lat": 91, "lon": 0}},
+        {"location": {"lat": 0, "lon": -181}},
+        {"radiusKm": 5},
+        {"radiusKm": 501},
+        {"dateFrom": "2024-05-01", "dateTo": "2024-04-01"},
+        {"dateFrom": "not a date"},
+        {"sensors": ["Landsat"]},
+        {"maxPixelSizeM": 0},
+        {"minBands": 0},
+    ],
+)
+def test_invalid_searches_are_refused(api_with, cmr, body):
+    assert search(api_with, cmr, body).status_code == 422
+    assert cmr.requests == []
+
+
+@pytest.mark.parametrize("fake", [FakeCmr(status_code=503), FakeCmr(unreachable=True)])
+def test_nasa_failures_give_a_clear_error(api_with, fake):
+    response = search(api_with, fake, {"location": CUPRITE})
+    assert response.status_code == 502
+    assert response.json() == NO_ANSWER
+
+
+def test_requests_to_nasa_carry_the_client_id():
+    with TestClient(app):
+        assert app.state.http.headers["Client-Id"] == CLIENT_ID

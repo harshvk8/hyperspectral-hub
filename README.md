@@ -2,7 +2,7 @@
 
 A unified web platform for discovering and accessing hyperspectral Earth observation data across NASA, USGS, EnMAP, and other scientific repositories.
 
-> **Status: early prototype.** The search interface works end to end on clearly labelled sample data. The Python backend and the live archive connections are not built yet.
+> **Status: early prototype.** The search interface works end to end on clearly labelled sample data. A Python backend now searches NASA's real EMIT scenes, but the website doesn't use it yet.
 
 ![Hyperspectral Hub search screen: filters on the left, matching observations in the middle, and a map with scene footprints on the right](docs/images/home-screen.jpg)
 
@@ -38,8 +38,8 @@ The records are **sample data**. The places, dates and scenes are made up, while
 
 - [x] Frontend scaffold
 - [x] Search screen on sample data
-- [ ] Python backend with a search endpoint
-- [ ] First real archive: NASA Earthdata, starting with EMIT
+- [x] Python backend with a search endpoint, on NASA's EMIT scenes
+- [ ] Connect the website to the backend, so it shows real EMIT scenes
 - [ ] Previews from the archives' browse images
 - [ ] More archives, such as USGS and EnMAP
 - [ ] A write-up of what can and cannot be standardized across platforms
@@ -58,12 +58,14 @@ Open http://localhost:5173 and try one of the example locations, such as Cuprite
 
 Accounts need a Firebase project, which takes a one-time setup described under [Accounts in frontend/README.md](frontend/README.md#accounts). Everything else works without it.
 
+The Python backend runs separately. See [backend/README.md](backend/README.md) to set it up.
+
 ## Repository layout
 
 | Folder                | What it holds                                                      |
 | --------------------- | ------------------------------------------------------------------ |
 | [frontend/](frontend) | The web app: React, TypeScript, Vite, Tailwind CSS and Leaflet, with Firebase for accounts |
-| [backend/](backend)   | The Python backend. A folder only so far, no code yet              |
+| [backend/](backend)   | The Python backend (FastAPI). It searches NASA's EMIT scenes, but the website doesn't use it yet |
 | [docs/](docs)         | Images used in this README                                         |
 
 ## Credits and license
