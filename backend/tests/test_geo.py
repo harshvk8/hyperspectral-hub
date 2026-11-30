@@ -1,6 +1,7 @@
 """
-The distance maths must match the website's (frontend/src/utils/geo.ts). The expected numbers
-came from running that TypeScript file on the same inputs.
+The expected numbers came from the website's earlier TypeScript version of this maths
+(frontend/src/utils/geo.ts, before the website started asking this backend), run on the same
+inputs.
 """
 
 import pytest

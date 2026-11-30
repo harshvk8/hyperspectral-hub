@@ -9,6 +9,12 @@ export default defineConfig({
     // Resolves the "@/..." alias declared in tsconfig.app.json ("paths")
     tsconfigPaths: true,
   },
+  server: {
+    // Passes the website's /api requests on to the Python backend (backend/), at uvicorn's default
+    // address. The website and the API then share one address, so the browser needs no CORS.
+    // `npm run preview` uses this setting too.
+    proxy: { '/api': 'http://127.0.0.1:8000' },
+  },
   build: {
     rolldownOptions: {
       output: {

@@ -1,6 +1,5 @@
 """
-Footprint centres and distances, ported from frontend/src/utils/geo.ts so that the backend and
-the website measure the same way.
+Footprint centres, and distances from a search point to a footprint.
 """
 
 import math

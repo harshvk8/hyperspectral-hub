@@ -8,9 +8,9 @@ interface SearchState {
   error: string | null
 }
 
-/** What the last finished search produced, and the query it answered. */
+/** What the last finished search produced, and the query it answered (as JSON). */
 interface Outcome {
-  query: SearchQuery
+  queryKey: string
   results: SearchResult[]
   error: string | null
 }
@@ -18,32 +18,49 @@ interface Outcome {
 const NO_RESULTS: SearchResult[] = []
 
 /**
+ * How long the query must stay the same before it is sent. Typing coordinates or dragging the
+ * radius slider changes it many times a second, and every search asks NASA's catalogue twice.
+ */
+const SEARCH_DELAY_MS = 400
+
+/**
  * Runs the search whenever the query changes. While a new search is running, the previous results
  * stay on screen. "Loading" is worked out by comparing queries, so no state is set inside the effect.
  */
 export function useObservationSearch(query: SearchQuery): SearchState {
   const [outcome, setOutcome] = useState<Outcome | null>(null)
+  // Compared by content: the form builds a new query object on every keystroke, even when the
+  // query itself hasn't changed.
+  const queryKey = JSON.stringify(query)
 
   useEffect(() => {
-    let cancelled = false
-
-    searchObservations(query).then(
-      (results) => {
-        if (!cancelled) setOutcome({ query, results, error: null })
-      },
-      (error: unknown) => {
-        if (cancelled) return
-        const message = error instanceof Error ? error.message : 'The search failed.'
-        setOutcome((previous) => ({ query, results: previous?.results ?? NO_RESULTS, error: message }))
-      },
-    )
+    const request = new AbortController()
+    const timer = setTimeout(() => {
+      searchObservations(JSON.parse(queryKey) as SearchQuery, request.signal).then(
+        (results) => {
+          if (!request.signal.aborted) setOutcome({ queryKey, results, error: null })
+        },
+        (error: unknown) => {
+          if (request.signal.aborted) return
+          const message = error instanceof Error ? error.message : 'The search failed.'
+          setOutcome((previous) => ({
+            queryKey,
+            results: previous?.results ?? NO_RESULTS,
+            error: message,
+          }))
+        },
+      )
+    }, SEARCH_DELAY_MS)
 
     return () => {
-      cancelled = true
+      clearTimeout(timer)
+      request.abort()
     }
-  }, [query])
+  }, [queryKey])
 
   const results = outcome?.results ?? NO_RESULTS
-  if (outcome === null || outcome.query !== query) return { status: 'loading', results, error: null }
+  if (outcome === null || outcome.queryKey !== queryKey) {
+    return { status: 'loading', results, error: null }
+  }
   return { status: outcome.error === null ? 'ready' : 'error', results, error: outcome.error }
 }

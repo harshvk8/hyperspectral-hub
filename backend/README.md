@@ -2,7 +2,7 @@
 
 The Python backend for Hyperspectral Hub: a web API built with [FastAPI](https://fastapi.tiangolo.com). For what the project is and where it is going, see the [root README](../README.md).
 
-So far it does one thing: it searches NASA's EMIT scenes around a place. Its answers have the same shape as the website's sample data, but the website doesn't call it yet. Connecting the two is the next step.
+So far it does one thing: it searches NASA's EMIT scenes around a place, for the website's search. In development, the website's dev server passes its `/api` requests on to this API at http://127.0.0.1:8000, so run the two side by side.
 
 ## Getting started
 
@@ -33,9 +33,9 @@ Then open http://localhost:8000/docs, choose **POST /api/search**, click **Try i
 app/
 ├── main.py         # the web API: POST /api/search
 ├── models.py       # the data contract, mirroring frontend/src/types/observation.ts
-├── search.py       # filters and order, mirroring frontend/src/services/observations.ts
+├── search.py       # the filters, and the order of the results
 ├── emit.py         # EMIT scenes from NASA's CMR, mapped onto the common features
-└── geo.py          # footprint centres and distances, ported from frontend/src/utils/geo.ts
+└── geo.py          # footprint centres and distances
 tests/
 ├── fake_nasa.py    # answers like NASA's search service, from the saved records
 └── fixtures/       # real CMR answers, cut down to six scenes
@@ -48,8 +48,8 @@ tests/
 The scenes come from NASA's [Common Metadata Repository](https://cmr.earthdata.nasa.gov/search) (CMR), the public catalogue behind Earthdata Search. Searching it needs no login. The backend asks it for EMIT's surface reflectance scenes (`EMITL2ARFL`) that touch a circle around the search point, within the chosen dates (whole days in UTC).
 
 - **Two versions.** Version 002 is NASA's improved reprocessing and gets the new scenes, but in November 2026 it still lacked most of 2025 and January to July 2026. Version 001 covers August 2022 to August 2026, then stops. The backend searches both and keeps a scene found in both once, as version 002. Each result's `id` shows its version.
-- **At most 100 scenes per search: the newest ones,** sorted the way the website sorts, closest first, then newest.
-- **The website's rules.** Distances use the website's maths, and scenes outside the radius or the dates are dropped.
+- **At most 100 scenes per search: the newest ones,** sorted closest first, then newest.
+- **Exact radius and dates.** NASA's matches are checked again. A scene is dropped when its outline lies farther from the search point than the radius, or when its date (in UTC) is outside the chosen dates.
 - **EMIT's instrument properties** are the same for every scene: 60 m pixels and 285 bands from 380 to 2500 nm.
 - **No place names.** NASA's records don't have them, so `place` holds the coordinates of the scene's centre.
 - **Other sensors find nothing.** A search limited to other sensors, smaller pixels or more bands returns an empty list without asking NASA.

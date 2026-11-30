@@ -2,7 +2,7 @@
 
 A unified web platform for discovering and accessing hyperspectral Earth observation data across NASA, USGS, EnMAP, and other scientific repositories.
 
-> **Status: early prototype.** The search interface works end to end on clearly labelled sample data. A Python backend now searches NASA's real EMIT scenes, but the website doesn't use it yet.
+> **Status: early prototype.** The search works end to end on NASA's real EMIT scenes, through a Python backend. Other archives come later.
 
 ![Hyperspectral Hub search screen: filters on the left, matching observations in the middle, and a map with scene footprints on the right](docs/images/home-screen.jpg)
 
@@ -32,21 +32,30 @@ A later goal is simple previews, so a researcher can judge whether a scene is re
 - Log in or create an account from the Account button, with a Google account or an email and password. Accounts run on Firebase Authentication.
 - Works from a laptop down to a phone.
 
-The records are **sample data**. The places, dates and scenes are made up, while the instrument properties (bands, wavelength range, pixel size) follow the real sensors. The preview slot on each result is a placeholder for now.
+The scenes are **real NASA EMIT scenes**, which the Python backend finds in NASA's public catalogue. Other sensors aren't connected yet, so a search for them finds nothing. A search shows at most the 100 newest matching scenes, and the preview slot on each result is a placeholder for now.
 
 ## Roadmap
 
 - [x] Frontend scaffold
 - [x] Search screen on sample data
 - [x] Python backend with a search endpoint, on NASA's EMIT scenes
-- [ ] Connect the website to the backend, so it shows real EMIT scenes
+- [x] Connect the website to the backend, so it shows real EMIT scenes
 - [ ] Previews from the archives' browse images
 - [ ] More archives, such as USGS and EnMAP
 - [ ] A write-up of what can and cannot be standardized across platforms
 
 ## Try it
 
-Requires Node.js 20.19+ or 22.12+.
+The website and the Python backend run side by side, each in its own terminal. The backend needs Python 3.11+, and the website needs Node.js 20.19+ or 22.12+.
+
+Set up the backend once, as described in [backend/README.md](backend/README.md), then start it:
+
+```bash
+cd backend
+.venv/bin/uvicorn app.main:app --reload
+```
+
+Then start the website in a second terminal:
 
 ```bash
 cd frontend
@@ -54,18 +63,16 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173 and try one of the example locations, such as Cuprite, Nevada. More commands are in [frontend/README.md](frontend/README.md).
+Open http://localhost:5173 and try one of the example locations, such as Cuprite, Nevada. The website sends every search to the backend, so if the backend isn't running, the results say they couldn't reach the search server. More commands are in [frontend/README.md](frontend/README.md).
 
 Accounts need a Firebase project, which takes a one-time setup described under [Accounts in frontend/README.md](frontend/README.md#accounts). Everything else works without it.
-
-The Python backend runs separately. See [backend/README.md](backend/README.md) to set it up.
 
 ## Repository layout
 
 | Folder                | What it holds                                                      |
 | --------------------- | ------------------------------------------------------------------ |
 | [frontend/](frontend) | The web app: React, TypeScript, Vite, Tailwind CSS and Leaflet, with Firebase for accounts |
-| [backend/](backend)   | The Python backend (FastAPI). It searches NASA's EMIT scenes, but the website doesn't use it yet |
+| [backend/](backend)   | The Python backend (FastAPI). The website sends its searches here, and it searches NASA's EMIT scenes |
 | [docs/](docs)         | Images used in this README                                         |
 
 ## Credits and license

@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-The dev server runs at http://localhost:5173. The map loads its tiles from the internet. Accounts also need a Firebase project's settings in `.env.local`, as described under [Accounts](#accounts).
+The dev server runs at http://localhost:5173. Searches go to the Python backend, so start that too, as described in [backend/README.md](../backend/README.md). The map loads its tiles from the internet. Accounts also need a Firebase project's settings in `.env.local`, as described under [Accounts](#accounts).
 
 | Command           | What it does                         |
 | ----------------- | ------------------------------------ |
@@ -38,22 +38,22 @@ src/
 │   ├── useObservationSearch.ts  # runs the query and tracks loading and errors
 │   └── useAccount.ts         # the signed-in account, or null
 ├── services/
-│   ├── observations.ts       # searchObservations(): the only place observation data comes from
+│   ├── observations.ts       # searchObservations(): asks the backend, the only source of observations
 │   ├── places.ts             # findPlace(): place names to coordinates, via OpenStreetMap
 │   └── auth.ts               # sign up, log in (email or Google), log out, through Firebase
-├── data/                     # sample observations, sensor colours, example locations
+├── data/                     # sensor colours and example locations
 ├── types/
 │   └── observation.ts        # the data contract: Observation, SearchQuery, SearchResult
-└── utils/                    # geometry (distances, footprints) and formatting
+└── utils/                    # distances and formatting
 ```
 
 Import from `src` with the `@/` alias, for example `import { HomePage } from '@/pages/HomePage'`. It is declared in `tsconfig.app.json` and picked up by Vite through `resolve.tsconfigPaths`.
 
 ## Where the data comes from
 
-The interface gets its observation data from one function, `searchObservations` in [src/services/observations.ts](src/services/observations.ts). Today it filters the sample records in [src/data/sampleObservations.ts](src/data/sampleObservations.ts).
+The interface gets its observation data from one function, `searchObservations` in [src/services/observations.ts](src/services/observations.ts). It sends the query to the Python backend's `POST /api/search`, which searches NASA's EMIT scenes and answers with `SearchResult[]`. [src/types/observation.ts](src/types/observation.ts) defines the shape, and [backend/app/models.py](../backend/app/models.py) mirrors it, so change the two together. Scene footprints are polygons (corners as longitude and latitude, the GeoJSON order), because real scenes are tilted rather than axis-aligned boxes.
 
-To connect a real backend, replace the body of that function with a request that returns `SearchResult[]`. [src/types/observation.ts](src/types/observation.ts) defines the shape, and nothing else in the interface needs to change. Scene footprints are polygons (corners as longitude and latitude, the GeoJSON order), because real scenes are tilted rather than axis-aligned boxes.
+In development, Vite passes every request for `/api` on to the backend at http://127.0.0.1:8000 (`server.proxy` in [vite.config.ts](vite.config.ts)), and `npm run preview` does the same. The website and the backend then share one address, so the browser needs no CORS. A search waits until the filters have stayed the same for 0.4 seconds, because typing coordinates or dragging the radius slider changes them many times a second, and each search asks NASA's catalogue twice.
 
 The search bar sends the place name you type to OpenStreetMap's [Nominatim](https://nominatim.org) service, straight from the browser. Its [usage policy](https://operations.osmfoundation.org/policies/nominatim/) allows at most one request per second and does not allow search-as-you-type, so [src/services/places.ts](src/services/places.ts) searches only on Enter, spaces requests at least a second apart, and remembers answers. For heavier use, send these lookups through the backend or run your own Nominatim.
 

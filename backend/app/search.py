@@ -1,6 +1,6 @@
 """
-Finds the observations that match a query: the backend's version of searchObservations in
-frontend/src/services/observations.ts, with the same filters and the same order.
+Finds the observations that match a query. The website's searchObservations
+(frontend/src/services/observations.ts) sends its searches here, through POST /api/search.
 
 Only NASA's EMIT is connected so far, so a search for other sensors finds nothing.
 """
@@ -30,8 +30,9 @@ async def search_observations(client: httpx2.AsyncClient, query: SearchQuery) ->
             else None
         )
 
-        # NASA has already filtered by place and dates. Checking again with the website's own
-        # rules means no result shows up as outside the radius or the dates.
+        # NASA has already filtered by place and dates. Checking again with this backend's own
+        # distance maths and whole UTC days means no result shows up as outside the radius or
+        # the dates.
         if distance_km is not None and distance_km > query.radius_km:
             continue
         if query.date_from and observation.collected_on < query.date_from:

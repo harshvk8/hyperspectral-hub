@@ -1,37 +1,39 @@
-import { SAMPLE_OBSERVATIONS } from '@/data/sampleObservations'
 import type { SearchQuery, SearchResult } from '@/types/observation'
-import { centerOf, distanceToFootprintKm } from '@/utils/geo'
+
+const UNREACHABLE = "Couldn't reach the search server. Check that the backend is running, then reload the page."
 
 /**
- * Finds the observations that match a query.
+ * Finds the observations that match a query, by asking the Python backend (backend/), which searches
+ * NASA's EMIT scenes. The signature is the contract the rest of the interface relies on.
  *
- * For now this filters the bundled sample data. When the Python backend exists, replace the body
- * with a request to it. The signature is the contract the rest of the interface relies on.
+ * In development, Vite passes requests for /api on to the backend (see vite.config.ts).
  */
-export async function searchObservations(query: SearchQuery): Promise<SearchResult[]> {
-  const results: SearchResult[] = []
-
-  for (const observation of SAMPLE_OBSERVATIONS) {
-    const distanceKm = query.location
-      ? distanceToFootprintKm(query.location, observation.footprint)
-      : null
-
-    if (distanceKm !== null && distanceKm > query.radiusKm) continue
-    if (query.dateFrom && observation.collectedOn < query.dateFrom) continue
-    if (query.dateTo && observation.collectedOn > query.dateTo) continue
-    if (query.sensors.length > 0 && !query.sensors.includes(observation.sensor)) continue
-    if (query.maxPixelSizeM !== null && observation.pixelSizeM > query.maxPixelSizeM) continue
-    if (query.minBands !== null && observation.bands < query.minBands) continue
-
-    results.push({ ...observation, center: centerOf(observation.footprint), distanceKm })
+export async function searchObservations(
+  query: SearchQuery,
+  signal?: AbortSignal,
+): Promise<SearchResult[]> {
+  let response: Response
+  try {
+    response = await fetch('/api/search', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(query),
+      signal,
+    })
+  } catch (error) {
+    if (signal?.aborted) throw error
+    throw new Error(UNREACHABLE)
   }
 
-  return results.sort(closestThenNewest)
+  if (!response.ok) throw new Error(await errorMessage(response))
+  return (await response.json()) as SearchResult[]
 }
 
-function closestThenNewest(a: SearchResult, b: SearchResult): number {
-  if (a.distanceKm !== null && b.distanceKm !== null && a.distanceKm !== b.distanceKm) {
-    return a.distanceKm - b.distanceKm
+/** The backend's own message when it sends one (FastAPI puts it in "detail"), or a general one. */
+async function errorMessage(response: Response): Promise<string> {
+  const body: unknown = await response.json().catch(() => null)
+  if (typeof body === 'object' && body !== null && 'detail' in body && typeof body.detail === 'string') {
+    return body.detail
   }
-  return b.collectedOn.localeCompare(a.collectedOn)
+  return `${UNREACHABLE} (HTTP ${response.status})`
 }

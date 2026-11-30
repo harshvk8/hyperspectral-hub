@@ -1,0 +1,20 @@
+HTTP/2 200 
+content-type: application/geo+json; charset=utf-8
+content-length: 186454
+x-amz-cf-pop: JFK50-P16
+date: Sun, 29 Nov 2026 05:28:56 GMT
+access-control-allow-credentials: true
+x-amzn-requestid: ac2d4a68-c8d1-419e-8546-22ca243934ae
+access-control-allow-origin: https://landsatlook.usgs.gov/stac-server
+x-amzn-remapped-content-length: 186454
+x-amz-apigw-id: Hlmz4FPIPHcEE9g=
+etag: W/"2d856-vCwC86EieD7367VD3xsiQCp8Ouw"
+x-powered-by: Express
+x-amzn-trace-id: Root=1-6b0bb818-0d7df058768df674455ac30d;Parent=70e2251777b05247;Sampled=0;Lineage=1:288138ff:0
+via: 1.1 e97127e66c6dff32c2f9302df16d6276.cloudfront.net (CloudFront), 1.1 fdfc45670d15af888f5f99eb4c5a1392.cloudfront.net (CloudFront)
+vary: Accept-Encoding
+x-cache: Miss from cloudfront
+x-amz-cf-pop: JFK50-P16
+x-amz-cf-id: oPN8l8_D4MacwnhIfsGqW_YBqKGScT6Xf-vtGXO52Y5B9WzSp1mu0g==
+strict-transport-security: max-age=31536000; includeSubDomains; preload
+

@@ -41,8 +41,9 @@ export function ResultsList({
         <p aria-live="polite" className="mt-0.5 text-sm text-slate-600">
           {summary}
         </p>
+        {/* 100 is MAX_RESULTS in backend/app/search.py. */}
         <p className="mt-2 rounded-md bg-amber-50 px-2.5 py-1.5 text-xs text-amber-800">
-          Sample data: no archive is connected yet.
+          Only NASA's EMIT scenes for now. A search shows at most the 100 newest.
         </p>
       </div>
 
