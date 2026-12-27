@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useRef, type ReactNode } from 'react'
+import { ScenePreview } from '@/components/ScenePreview'
 import { SensorBadge } from '@/components/SensorBadge'
 import type { SearchResult } from '@/types/observation'
 import { formatCoordinates, formatDate, formatDistance } from '@/utils/format'
@@ -59,7 +60,7 @@ function Chip({ children }: { children: ReactNode }) {
   )
 }
 
-/** The five common features, plus where the data lives, and a slot for the preview. */
+/** The scene's preview image, then the five common features and where the data lives. */
 function Details({ result }: { result: SearchResult }) {
   const [minNm, maxNm] = result.wavelengthNm
   const rows: [label: string, value: string][] = [
@@ -73,12 +74,10 @@ function Details({ result }: { result: SearchResult }) {
 
   return (
     <div className="border-t border-slate-200 p-3">
-      <div className="grid aspect-video place-items-center rounded-md bg-linear-to-br from-slate-100 to-slate-200 text-center">
-        <div className="text-xs text-slate-500">
-          <ImageIcon />
-          <p className="mt-1">Preview not available yet</p>
-        </div>
-      </div>
+      <ScenePreview
+        url={result.previewUrl}
+        alt={`Preview image of the ${result.sensor} scene at ${result.place}, ${formatDate(result.collectedOn)}`}
+      />
       <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
         {rows.map(([label, value]) => (
           <Fragment key={label}>
@@ -88,24 +87,5 @@ function Details({ result }: { result: SearchResult }) {
         ))}
       </dl>
     </div>
-  )
-}
-
-function ImageIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className="mx-auto size-6"
-    >
-      <rect x="3" y="4" width="18" height="16" rx="2" />
-      <circle cx="9" cy="10" r="1.5" />
-      <path d="m3 17 5-5 4 4 3-3 6 6" />
-    </svg>
   )
 }

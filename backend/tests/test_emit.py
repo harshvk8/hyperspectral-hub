@@ -79,6 +79,57 @@ def test_a_scene_record_becomes_an_observation():
     assert observation.pixel_size_m == 60
     assert observation.bands == 285
     assert observation.wavelength_nm == (380, 2500)
+    assert observation.preview_url == (
+        "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-public/EMITL2ARFL.002/"
+        "EMIT_L2A_RFL_002_20240325T223328/EMIT_L2A_RFL_002_20240325T223328.png"
+    )
+
+
+@pytest.mark.parametrize("version", ["001", "002"])
+def test_every_saved_scene_has_its_public_preview(version):
+    for record in cmr_answer(version)["items"]:
+        _, observation = emit.to_observation(record)
+        assert observation.preview_url == (
+            "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-public/"
+            f"EMITL2ARFL.{version}/{observation.id}/{observation.id}.png"
+        )
+
+
+def _without_https_preview(links: list) -> list:
+    return [
+        link
+        for link in links
+        if not (link["Type"] == "GET RELATED VISUALIZATION" and link["URL"].startswith("https://"))
+    ]
+
+
+@pytest.mark.parametrize(
+    "change_links",
+    [
+        pytest.param(lambda links: [], id="no links"),
+        pytest.param(_without_https_preview, id="only the s3 preview"),
+        pytest.param(lambda links: None, id="links missing"),
+        pytest.param(lambda links: "not a list", id="links not a list"),
+        pytest.param(
+            lambda links: [{"Type": "GET RELATED VISUALIZATION"}], id="preview without a URL"
+        ),
+        pytest.param(
+            lambda links: [{"Type": "GET RELATED VISUALIZATION", "URL": "http://example.org/a.png"}],
+            id="preview over plain http",
+        ),
+    ],
+)
+def test_a_scene_without_a_usable_preview_is_kept_without_one(change_links):
+    record = copy.deepcopy(cmr_answer("002")["items"][-1])
+    links = change_links(record["umm"]["RelatedUrls"])
+    if links is None:
+        del record["umm"]["RelatedUrls"]
+    else:
+        record["umm"]["RelatedUrls"] = links
+
+    _, observation = emit.to_observation(record)
+    assert observation.id == "EMIT_L2A_RFL_002_20240325T223328"
+    assert observation.preview_url is None
 
 
 def test_records_without_a_time_or_an_outline_are_skipped():

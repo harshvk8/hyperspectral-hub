@@ -22,17 +22,17 @@ Describe every observation with the same small set of features, and search them 
 | Spatial resolution  | How big is one pixel on the ground?                                                  |
 | Spectral resolution | How many bands, covering which wavelengths?                                          |
 
-A later goal is simple previews, so a researcher can judge whether a scene is relevant before downloading a large file.
+Each scene also shows a simple preview image, so a researcher can judge whether it is relevant before downloading a large file.
 
 ## What works today
 
 - Search around a place within a chosen radius. Type its name in the search bar, enter a latitude and longitude, or click the map.
 - Filter by collection date, sensor, spatial resolution and spectral resolution.
-- See the matches as a list and as footprints on the map. Select one to see its five features.
+- See the matches as a list and as footprints on the map. Select one to see its preview image from NASA and its five features.
 - Log in or create an account from the Account button, with a Google account or an email and password. Accounts run on Firebase Authentication.
 - Works from a laptop down to a phone.
 
-The scenes are **real NASA EMIT scenes**, which the Python backend finds in NASA's public catalogue. Other sensors aren't connected yet, so a search for them finds nothing. A search shows at most the 100 newest matching scenes, and the preview slot on each result is a placeholder for now.
+The scenes are **real NASA EMIT scenes**, which the Python backend finds in NASA's public catalogue. Other sensors aren't connected yet, so a search for them finds nothing. A search shows at most the 100 newest matching scenes.
 
 ## Roadmap
 
@@ -40,7 +40,7 @@ The scenes are **real NASA EMIT scenes**, which the Python backend finds in NASA
 - [x] Search screen on sample data
 - [x] Python backend with a search endpoint, on NASA's EMIT scenes
 - [x] Connect the website to the backend, so it shows real EMIT scenes
-- [ ] Previews from the archives' browse images
+- [x] Previews from the archives' browse images (NASA's, for EMIT)
 - [ ] More archives, such as USGS and EnMAP
 - [ ] A write-up of what can and cannot be standardized across platforms
 

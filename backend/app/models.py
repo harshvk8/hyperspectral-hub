@@ -49,6 +49,13 @@ class Observation(Model):
     wavelength_nm: tuple[float, float] = Field(
         description="Shortest and longest wavelength covered, in nanometres."
     )
+    preview_url: str | None = Field(
+        default=None,
+        description=(
+            "Link to the archive's colour preview image of the scene, which needs no login; "
+            "null when there is none."
+        ),
+    )
 
 
 class SearchQuery(Model):

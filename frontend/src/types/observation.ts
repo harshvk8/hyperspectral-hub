@@ -29,6 +29,8 @@ export interface Observation {
   bands: number
   /** Shortest and longest wavelength covered, in nanometres. */
   wavelengthNm: readonly [min: number, max: number]
+  /** Link to the archive's colour preview image of the scene, which needs no login; null when there is none. */
+  previewUrl: string | null
 }
 
 export interface SearchQuery {

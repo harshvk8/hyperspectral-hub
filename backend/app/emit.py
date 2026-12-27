@@ -111,7 +111,28 @@ def to_observation(item: dict[str, Any]) -> tuple[datetime, Observation] | None:
         pixel_size_m=PIXEL_SIZE_M,
         bands=BANDS,
         wavelength_nm=WAVELENGTH_NM,
+        preview_url=preview_url(umm),
     )
+
+
+def preview_url(umm: dict[str, Any]) -> str | None:
+    """
+    The https link to the scene's preview image: a colour PNG that NASA makes from three of the
+    reflectance bands, in the sensor's view (not north-up). It needs no login, so the website
+    loads it straight from NASA. Returns None when the record has no such link, and the scene is
+    still kept.
+    """
+    links = umm.get("RelatedUrls")
+    if not isinstance(links, list):
+        return None
+    for link in links:
+        if not isinstance(link, dict) or link.get("Type") != "GET RELATED VISUALIZATION":
+            continue
+        url = link.get("URL")
+        # Each record also lists the same image at an s3:// address, which a browser can't open.
+        if isinstance(url, str) and url.startswith("https://"):
+            return url
+    return None
 
 
 def place_name(center: Coordinates) -> str:

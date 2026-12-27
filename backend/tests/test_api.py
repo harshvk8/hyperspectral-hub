@@ -19,6 +19,7 @@ WEBSITE_FIELDS = {
     "pixelSizeM",
     "bands",
     "wavelengthNm",
+    "previewUrl",
     "center",
     "distanceKm",
 }
@@ -57,6 +58,11 @@ def test_results_have_the_websites_shape(api_with, cmr):
     assert result["place"].endswith("° W")
     assert (result["pixelSizeM"], result["bands"], result["wavelengthNm"]) == (60, 285, [380, 2500])
     assert result["distanceKm"] == 0
+    # The public preview link, not a signed one that would expire.
+    assert result["previewUrl"] == (
+        "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-public/EMITL2ARFL.002/"
+        "EMIT_L2A_RFL_002_20240325T223340/EMIT_L2A_RFL_002_20240325T223340.png"
+    )
 
 
 def test_results_come_closest_first(api_with, cmr):

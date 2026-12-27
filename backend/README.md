@@ -52,6 +52,7 @@ The scenes come from NASA's [Common Metadata Repository](https://cmr.earthdata.n
 - **Exact radius and dates.** NASA's matches are checked again. A scene is dropped when its outline lies farther from the search point than the radius, or when its date (in UTC) is outside the chosen dates.
 - **EMIT's instrument properties** are the same for every scene: 60 m pixels and 285 bands from 380 to 2500 nm.
 - **No place names.** NASA's records don't have them, so `place` holds the coordinates of the scene's centre.
+- **Previews.** `previewUrl` is the https link to NASA's colour preview of the scene, a PNG that needs no login. The backend only passes the link on; the website loads the image straight from NASA. It is `null` when a record has no such link.
 - **Other sensors find nothing.** A search limited to other sensors, smaller pixels or more bands returns an empty list without asking NASA.
 - If NASA's service fails, the API answers with status 502 and a short message.
 

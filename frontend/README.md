@@ -31,7 +31,7 @@ src/
 ├── pages/
 │   └── HomePage.tsx          # the main screen: filters, results and map
 ├── components/               # AppHeader, PlaceSearch, SearchPanel, ResultsList,
-│                             # ObservationCard, ObservationMap, SensorBadge, LogoMark,
+│                             # ObservationCard, ScenePreview, ObservationMap, SensorBadge, LogoMark,
 │                             # and the account pieces: AccountButton, AccountDialog, AuthForm
 ├── hooks/
 │   ├── useSearchForm.ts      # form state, validation, and the query it produces
@@ -52,6 +52,8 @@ Import from `src` with the `@/` alias, for example `import { HomePage } from '@/
 ## Where the data comes from
 
 The interface gets its observation data from one function, `searchObservations` in [src/services/observations.ts](src/services/observations.ts). It sends the query to the Python backend's `POST /api/search`, which searches NASA's EMIT scenes and answers with `SearchResult[]`. [src/types/observation.ts](src/types/observation.ts) defines the shape, and [backend/app/models.py](../backend/app/models.py) mirrors it, so change the two together. Scene footprints are polygons (corners as longitude and latitude, the GeoJSON order), because real scenes are tilted rather than axis-aligned boxes.
+
+Each result's `previewUrl` links to the archive's preview image. For EMIT it is a public PNG of about 2 MB at NASA, which the browser loads straight from NASA without any login. [src/components/ScenePreview.tsx](src/components/ScenePreview.tsx) shows it only when a result is opened, so a search downloads no images. The image is in the sensor's view, so north may not be up, and it can be taller than it is wide.
 
 In development, Vite passes every request for `/api` on to the backend at http://127.0.0.1:8000 (`server.proxy` in [vite.config.ts](vite.config.ts)), and `npm run preview` does the same. The website and the backend then share one address, so the browser needs no CORS. A search waits until the filters have stayed the same for 0.4 seconds, because typing coordinates or dragging the radius slider changes them many times a second, and each search asks NASA's catalogue twice.
 
