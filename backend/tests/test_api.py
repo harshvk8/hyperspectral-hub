@@ -69,6 +69,13 @@ def test_results_have_the_websites_shape(api_with, cmr):
     assert [(file["label"], file["sizeBytes"]) for file in result["files"]] == [
         ("Surface reflectance", 1876560138),
         ("Reflectance uncertainty", 1851119557),
+        ("Mineral identification", 43588860),
+        ("Mineral identification uncertainty", 49408418),
+        ("Methane enhancement", 11661439),
+        ("Methane enhancement (derivative 1)", 11664398),
+        ("Methane enhancement (derivative 2)", 11659222),
+        ("Methane sensitivity", 10556301),
+        ("Methane enhancement uncertainty", 10493325),
     ]
     assert all(set(file) == {"name", "label", "url", "sizeBytes"} for file in result["files"])
     # The public preview link, not a signed one that would expire.

@@ -12,13 +12,15 @@ import httpx2
 FIXTURES = Path(__file__).parent / "fixtures"
 
 
-def cmr_answer(version: str) -> dict[str, Any]:
+def cmr_answer(version: str, short_name: str = "EMITL2ARFL") -> dict[str, Any]:
     """
-    CMR's answer for EMIT surface reflectance, version "001" or "002", near Cuprite, Nevada, in
-    March and April 2024, saved on 2026-11-23. Cut down to six scenes: three in both versions,
-    and three only in version 001.
+    CMR's answer for one EMIT product and version, near Cuprite, Nevada, in March and April 2024.
+    The reflectance fixtures were saved on 2026-11-23, cut down to six scenes: three in both
+    versions, and three only in version 001. The mineral and methane fixtures were saved on
+    2026-12-26 for the same six scenes, each missing whichever of them the product wasn't
+    generated for.
     """
-    return json.loads((FIXTURES / f"cmr_emitl2arfl_{version}.json").read_text())
+    return json.loads((FIXTURES / f"cmr_{short_name.lower()}_{version}.json").read_text())
 
 
 class FakeCmr:
@@ -35,7 +37,8 @@ class FakeCmr:
             raise httpx2.ConnectError("No connection", request=request)
         if self.status_code != 200:
             return httpx2.Response(self.status_code, text="Service unavailable")
-        return httpx2.Response(200, json=cmr_answer(request.url.params["version"]))
+        params = request.url.params
+        return httpx2.Response(200, json=cmr_answer(params["version"], params["short_name"]))
 
     def client(self) -> httpx2.AsyncClient:
         return httpx2.AsyncClient(transport=httpx2.MockTransport(self.handle))

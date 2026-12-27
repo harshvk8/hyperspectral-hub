@@ -8,6 +8,12 @@ EMIT's surface reflectance product (EMITL2ARFL) has two versions in CMR:
   version 001's scenes from 2022 to 2025, but only about 62% of those from January to August 2026.
 - 001 covers August 2022 to August 2026, then stops.
 So both are searched, and a scene found in both is kept once, as version 002.
+
+Two more EMIT products are fetched alongside it, for the same scenes: its mineral maps
+(EMITL2BMIN) and its methane maps (EMITL2BCH4ENH). Each has its own version numbers, and neither
+is generated for every scene (minerals need daylight and bare ground; methane needs its own
+retrieval to succeed), so a scene's extra files are whichever of these two products exist for its
+exact start time, which both products share with the reflectance granule.
 """
 
 import asyncio
@@ -23,6 +29,8 @@ CMR_GRANULES_URL = "https://cmr.earthdata.nasa.gov/search/granules.umm_json"
 
 # Newest version first: a scene in both versions keeps the first one found.
 VERSIONS = ("002", "001")
+MIN_VERSIONS = ("002", "001")
+CH4ENH_VERSIONS = ("003", "002")
 
 # EMIT's instrument properties, the same for every scene.
 ARCHIVE = "NASA Earthdata"
@@ -39,12 +47,19 @@ async def find_scenes(
     client: httpx2.AsyncClient, query: SearchQuery, limit: int
 ) -> list[Observation]:
     """The newest `limit` EMIT scenes that touch the query's circle and dates, newest first."""
-    pages = await asyncio.gather(
-        *(_fetch(client, cmr_params(query, version, limit)) for version in VERSIONS)
+    rfl_pages, min_files, ch4_files = await asyncio.gather(
+        asyncio.gather(
+            *(
+                _fetch(client, cmr_params(query, "EMITL2ARFL", version, limit))
+                for version in VERSIONS
+            )
+        ),
+        _extra_files(client, query, "EMITL2BMIN", MIN_VERSIONS, limit),
+        _extra_files(client, query, "EMITL2BCH4ENH", CH4ENH_VERSIONS, limit),
     )
 
     scenes: dict[datetime, Observation] = {}
-    for items in pages:
+    for items in rfl_pages:
         for item in items:
             scene = to_observation(item)
             if scene:
@@ -53,13 +68,54 @@ async def find_scenes(
                 scenes.setdefault(start, observation)
 
     newest_first = sorted(scenes.items(), key=lambda scene: scene[0], reverse=True)
-    return [observation for _, observation in newest_first[:limit]]
+    results: list[Observation] = []
+    for start, observation in newest_first[:limit]:
+        extra = min_files.get(start, []) + ch4_files.get(start, [])
+        results.append(
+            observation.model_copy(update={"files": [*observation.files, *extra]})
+            if extra
+            else observation
+        )
+    return results
 
 
-def cmr_params(query: SearchQuery, version: str, limit: int) -> dict[str, str | int]:
-    """CMR's search parameters for one version of the product, newest scenes first."""
+async def _extra_files(
+    client: httpx2.AsyncClient,
+    query: SearchQuery,
+    short_name: str,
+    versions: tuple[str, ...],
+    limit: int,
+) -> dict[datetime, list[DataFile]]:
+    """
+    A scene's start time mapped to its files in one more EMIT product (mineral or methane), for
+    whichever of the product's versions have it. A scene missing from both is simply left out:
+    the product wasn't generated for it.
+    """
+    pages = await asyncio.gather(
+        *(_fetch(client, cmr_params(query, short_name, version, limit)) for version in versions)
+    )
+    files_by_start: dict[datetime, list[DataFile]] = {}
+    for items in pages:
+        for item in items:
+            try:
+                umm = item["umm"]
+                start = datetime.fromisoformat(
+                    umm["TemporalExtent"]["RangeDateTime"]["BeginningDateTime"]
+                )
+            except (KeyError, TypeError, ValueError):
+                continue
+            if start.tzinfo is None:
+                start = start.replace(tzinfo=UTC)
+            files_by_start.setdefault(start, data_files(umm))
+    return files_by_start
+
+
+def cmr_params(
+    query: SearchQuery, short_name: str, version: str, limit: int
+) -> dict[str, str | int]:
+    """CMR's search parameters for one EMIT product and version, newest scenes first."""
     params: dict[str, str | int] = {
-        "short_name": "EMITL2ARFL",
+        "short_name": short_name,
         "version": version,
         "provider": "LPCLOUD",
         "sort_key": "-start_date",
@@ -120,18 +176,26 @@ def to_observation(item: dict[str, Any]) -> tuple[datetime, Observation] | None:
     )
 
 
-# What each of EMIT's files holds, by the part of its name after "EMIT_L2A_".
+# What each file holds, by the product code in its name: "EMIT_<level>_<code>_<version>_<time>".
 FILE_LABELS = {
     "RFL": "Surface reflectance",
     "RFLUNCERT": "Reflectance uncertainty",
     "MASK": "Cloud and quality masks",
+    "MIN": "Mineral identification",
+    "MINUNCERT": "Mineral identification uncertainty",
+    "CH4ENH": "Methane enhancement",
+    "CH4ENHD1": "Methane enhancement (derivative 1)",
+    "CH4ENHD2": "Methane enhancement (derivative 2)",
+    "CH4SENS": "Methane sensitivity",
+    "CH4UNCERT": "Methane enhancement uncertainty",
 }
 
 
 def data_files(umm: dict[str, Any]) -> list[DataFile]:
     """
-    The scene's data files: their https download links, with sizes from the record. NASA asks for
-    an Earthdata login when one is opened, so each user logs in with their own free account.
+    The granule's data files, from any of EMIT's products: their https download links, with sizes
+    from the record. NASA asks for an Earthdata login when one is opened, so each user logs in
+    with their own free account.
     """
     sizes: dict[str, int] = {}
     granule = umm.get("DataGranule")
@@ -149,7 +213,8 @@ def data_files(umm: dict[str, Any]) -> list[DataFile]:
         if not isinstance(url, str) or not url.startswith("https://"):
             continue
         name = url.rsplit("/", 1)[-1]
-        kind = name.removeprefix("EMIT_L2A_").split("_", 1)[0]
+        parts = name.split("_")
+        kind = parts[2] if len(parts) > 2 else ""
         files.append(
             DataFile(
                 name=name,

@@ -45,7 +45,7 @@ tests/
 
 `POST /api/search` takes the website's `SearchQuery` and returns a list of `SearchResult`, both defined in [app/models.py](app/models.py). The JSON uses the same camelCase names as the TypeScript in [frontend/src/types/observation.ts](../frontend/src/types/observation.ts), so change the two together.
 
-The scenes come from NASA's [Common Metadata Repository](https://cmr.earthdata.nasa.gov/search) (CMR), the public catalogue behind Earthdata Search. Searching it needs no login. The backend asks it for EMIT's surface reflectance scenes (`EMITL2ARFL`) that touch a circle around the search point, within the chosen dates (whole days in UTC).
+The scenes come from NASA's [Common Metadata Repository](https://cmr.earthdata.nasa.gov/search) (CMR), the public catalogue behind Earthdata Search. Searching it needs no login. The backend asks it for EMIT's surface reflectance scenes (`EMITL2ARFL`) that touch a circle around the search point, within the chosen dates (whole days in UTC), plus its mineral maps (`EMITL2BMIN`) and methane maps (`EMITL2BCH4ENH`) for the same scenes.
 
 - **Two versions.** Version 002 is NASA's improved reprocessing and gets the new scenes. NASA is still reprocessing older scenes into it, so in December 2026 it had about 94% of version 001's scenes from 2022 to 2025, but only about 62% of those from January to August 2026. Version 001 covers August 2022 to August 2026, then stops. The backend searches both and keeps a scene found in both once, as version 002. Each result's `id` shows its version.
 - **At most 100 scenes per search: the newest ones,** sorted closest first, then newest.
@@ -54,6 +54,7 @@ The scenes come from NASA's [Common Metadata Repository](https://cmr.earthdata.n
 - **No place names.** NASA's records don't have them, so `place` holds the coordinates of the scene's centre.
 - **Time, cloud cover and sun angle.** `collectedAt` is the start time in UTC. `cloudCoverPercent` is NASA's `CloudCover` estimate for the whole scene, and `solarZenithDeg` is the record's `SOLAR_ZENITH`: the sun's angle from straight overhead. Either is `null` when the record lacks it or the value makes no sense.
 - **Files.** `files` lists the scene's data files (the `GET DATA` https links), each with a plain label and its size from the record. Opening one at NASA needs an Earthdata login, which each user does with their own account; the backend never downloads them. `datasetUrl` is the dataset's DOI link.
+- **Mineral and methane files.** Each product has its own version numbers (minerals: 002, then 001; methane: 003, then 002), and neither is generated for every scene: minerals need daylight and bare ground, and methane needs its own retrieval to succeed. A scene's extra files are whichever of the two exist for its exact start time, which both products share with the reflectance granule. A scene with neither keeps only its reflectance files.
 - **Previews.** `previewUrl` is the https link to NASA's colour preview of the scene, a PNG that needs no login. The backend only passes the link on; the website loads the image straight from NASA. It is `null` when a record has no such link.
 - **Other sensors find nothing.** A search limited to other sensors, smaller pixels or more bands returns an empty list without asking NASA.
 - If NASA's service fails, the API answers with status 502 and a short message.

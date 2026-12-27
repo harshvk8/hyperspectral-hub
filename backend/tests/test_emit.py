@@ -36,7 +36,7 @@ def test_search_parameters_for_a_place_and_dates():
         date_from=date(2024, 3, 1),
         date_to=date(2024, 4, 30),
     )
-    assert emit.cmr_params(query, "002", 100) == {
+    assert emit.cmr_params(query, "EMITL2ARFL", "002", 100) == {
         "short_name": "EMITL2ARFL",
         "version": "002",
         "provider": "LPCLOUD",
@@ -45,15 +45,18 @@ def test_search_parameters_for_a_place_and_dates():
         "circle": "-117.23,37.52,50000",
         "temporal": "2024-03-01T00:00:00Z,2024-04-30T23:59:59Z",
     }
+    assert emit.cmr_params(query, "EMITL2BMIN", "002", 100)["short_name"] == "EMITL2BMIN"
 
 
 def test_search_parameters_leave_out_unset_filters():
     from_only = SearchQuery(date_from=date(2026, 11, 1))
     to_only = SearchQuery(date_to=date(2022, 8, 31))
-    assert emit.cmr_params(from_only, "001", 10)["temporal"] == "2026-11-01T00:00:00Z,"
-    assert emit.cmr_params(to_only, "001", 10)["temporal"] == ",2022-08-31T23:59:59Z"
+    assert (
+        emit.cmr_params(from_only, "EMITL2ARFL", "001", 10)["temporal"] == "2026-11-01T00:00:00Z,"
+    )
+    assert emit.cmr_params(to_only, "EMITL2ARFL", "001", 10)["temporal"] == ",2022-08-31T23:59:59Z"
 
-    params = emit.cmr_params(SearchQuery(), "001", 10)
+    params = emit.cmr_params(SearchQuery(), "EMITL2ARFL", "001", 10)
     assert "circle" not in params
     assert "temporal" not in params
 
@@ -251,13 +254,65 @@ def test_records_without_a_time_or_an_outline_are_skipped():
 
 def test_both_versions_are_searched_and_a_scene_in_both_is_kept_once_as_002(cmr):
     scenes = find(cmr, SearchQuery())
-    assert sorted(request.url.params["version"] for request in cmr.requests) == ["001", "002"]
+    rfl_versions = sorted(
+        request.url.params["version"]
+        for request in cmr.requests
+        if request.url.params["short_name"] == "EMITL2ARFL"
+    )
+    assert rfl_versions == ["001", "002"]
     assert [scene.id for scene in scenes] == NEWEST_FIRST
+
+
+def test_the_mineral_and_methane_products_are_searched_too(cmr):
+    find(cmr, SearchQuery())
+    requested = {
+        (request.url.params["short_name"], request.url.params["version"])
+        for request in cmr.requests
+    }
+    assert requested == {
+        ("EMITL2ARFL", "001"),
+        ("EMITL2ARFL", "002"),
+        ("EMITL2BMIN", "001"),
+        ("EMITL2BMIN", "002"),
+        ("EMITL2BCH4ENH", "002"),
+        ("EMITL2BCH4ENH", "003"),
+    }
 
 
 def test_only_the_newest_scenes_are_kept(cmr):
     assert [scene.id for scene in find(cmr, SearchQuery(), limit=4)] == NEWEST_FIRST[:4]
     assert {request.url.params["page_size"] for request in cmr.requests} == {"4"}
+
+
+def test_a_scene_gets_the_mineral_and_methane_files_that_exist_for_it(cmr):
+    scenes = {scene.id: scene for scene in find(cmr, SearchQuery())}
+
+    # Has newer (v002 mineral, v003 methane) products.
+    newest = scenes["EMIT_L2A_RFL_002_20240325T223328"]
+    assert [file.label for file in newest.files] == [
+        "Surface reflectance",
+        "Reflectance uncertainty",
+        "Mineral identification",
+        "Mineral identification uncertainty",
+        "Methane enhancement",
+        "Methane enhancement (derivative 1)",
+        "Methane enhancement (derivative 2)",
+        "Methane sensitivity",
+        "Methane enhancement uncertainty",
+    ]
+
+    # Has no v002 mineral or v003 methane granule, only the older versions of each.
+    older = scenes["EMIT_L2A_RFL_001_20240329T205856_2408914_010"]
+    assert [file.label for file in older.files] == [
+        "Surface reflectance",
+        "Cloud and quality masks",
+        "Reflectance uncertainty",
+        "Mineral identification",
+        "Mineral identification uncertainty",
+        "Methane enhancement",
+        "Methane sensitivity",
+        "Methane enhancement uncertainty",
+    ]
 
 
 @pytest.mark.parametrize("fake", [FakeCmr(status_code=503), FakeCmr(unreachable=True)])
