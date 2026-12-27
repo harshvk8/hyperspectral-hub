@@ -13,10 +13,21 @@ Point = tuple[float, float]
 
 
 def center_of(footprint: list[Position]) -> Coordinates:
-    """Centre of a footprint. Assumes it does not cross the antimeridian."""
-    lon = sum(corner[0] for corner in footprint) / len(footprint)
+    """
+    Centre of a footprint. A footprint that crosses the antimeridian (180° longitude) gets its
+    centre there, not on the far side of the Earth: longitudes are measured from the first corner,
+    so 179.9° and -179.9° count as 0.2° apart.
+    """
+    first_lon = footprint[0][0]
+    offsets = [_wrap(lon - first_lon) for lon, _ in footprint]
+    lon = _wrap(first_lon + sum(offsets) / len(offsets))
     lat = sum(corner[1] for corner in footprint) / len(footprint)
     return Coordinates(lat=lat, lon=lon)
+
+
+def _wrap(lon: float) -> float:
+    """A longitude, or a difference of longitudes, brought into [-180, 180)."""
+    return ((lon + 180) % 360) - 180
 
 
 def distance_to_footprint_km(point: Coordinates, footprint: list[Position]) -> float:
@@ -25,7 +36,7 @@ def distance_to_footprint_km(point: Coordinates, footprint: list[Position]) -> f
     # few-hundred-km distances searched here, and keeps the maths simple.
     km_per_degree_lon = KM_PER_DEGREE * math.cos(math.radians(point.lat))
     corners: list[Point] = [
-        ((((lon - point.lon + 540) % 360) - 180) * km_per_degree_lon, (lat - point.lat) * KM_PER_DEGREE)
+        (_wrap(lon - point.lon) * km_per_degree_lon, (lat - point.lat) * KM_PER_DEGREE)
         for lon, lat in footprint
     ]
 

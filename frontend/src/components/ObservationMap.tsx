@@ -12,15 +12,20 @@ import {
   useMapEvents,
 } from 'react-leaflet'
 import { SENSOR_COLORS } from '@/data/sensors'
-import type { Coordinates, Position, SearchResult } from '@/types/observation'
+import type { Coordinates, SearchResult } from '@/types/observation'
 import { formatDate } from '@/utils/format'
 
 const WORLD_CENTER: LatLngTuple = [15, 0]
 const WORLD_ZOOM = 2
 const SEARCH_COLOR = '#0f766e'
 
-const toLatLngs = (footprint: readonly Position[]): LatLngTuple[] =>
-  footprint.map(([lon, lat]) => [lat, lon])
+/**
+ * A scene's outline as Leaflet points. Each corner's longitude is kept within 180° of the scene's
+ * centre, so an outline that crosses the antimeridian (180°) is drawn as the small shape it is,
+ * next to its centre marker, rather than stretched across the whole world.
+ */
+const toLatLngs = ({ footprint, center }: SearchResult): LatLngTuple[] =>
+  footprint.map(([lon, lat]) => [lat, center.lon + ((((lon - center.lon) % 360) + 540) % 360) - 180])
 
 interface ObservationMapProps {
   results: SearchResult[]
@@ -96,7 +101,7 @@ export function ObservationMap({
           return (
             <Fragment key={`${result.id}-${isSelected ? 'selected' : 'idle'}`}>
               <Polygon
-                positions={toLatLngs(result.footprint)}
+                positions={toLatLngs(result)}
                 bubblingMouseEvents={false}
                 eventHandlers={{ click: select }}
                 pathOptions={{
@@ -166,7 +171,7 @@ function FitToSelection({ selected }: { selected: SearchResult | null }) {
 
   useEffect(() => {
     if (!selected) return
-    map.fitBounds(latLngBounds(toLatLngs(selected.footprint)), { padding: [48, 48], maxZoom: 9 })
+    map.fitBounds(latLngBounds(toLatLngs(selected)), { padding: [48, 48], maxZoom: 9 })
     // Re-fit only when a different observation is selected, not when its data is refreshed.
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [map, id])

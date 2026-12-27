@@ -3,9 +3,9 @@ EMIT scenes from NASA's Common Metadata Repository (CMR), the public catalogue b
 Search. Searching it needs no login or token.
 
 EMIT's surface reflectance product (EMITL2ARFL) has two versions in CMR:
-- 002 is NASA's improved reprocessing, and it gets the new scenes. Older scenes are still being
-  reprocessed: in November 2026 it had 2022 to 2024, but lacked most of 2025 and January to
-  July 2026.
+- 002 is NASA's improved reprocessing, and it gets the new scenes. NASA is still reprocessing
+  older scenes into it, so it doesn't have all of them yet: in December 2026 it had about 94% of
+  version 001's scenes from 2022 to 2025, but only about 62% of those from January to August 2026.
 - 001 covers August 2022 to August 2026, then stops.
 So both are searched, and a scene found in both is kept once, as version 002.
 """
@@ -17,7 +17,7 @@ from typing import Any
 import httpx2
 
 from app.geo import center_of
-from app.models import Coordinates, Observation, Position, SearchQuery
+from app.models import Coordinates, DataFile, Observation, Position, SearchQuery
 
 CMR_GRANULES_URL = "https://cmr.earthdata.nasa.gov/search/granules.umm_json"
 
@@ -107,12 +107,92 @@ def to_observation(item: dict[str, Any]) -> tuple[datetime, Observation] | None:
         archive=ARCHIVE,
         place=place_name(center_of(footprint)),
         collected_on=start.astimezone(UTC).date(),
+        collected_at=start.astimezone(UTC),
         footprint=footprint,
         pixel_size_m=PIXEL_SIZE_M,
         bands=BANDS,
         wavelength_nm=WAVELENGTH_NM,
+        cloud_cover_percent=number_between(umm.get("CloudCover"), 0, 100),
+        solar_zenith_deg=number_between(attribute(umm, "SOLAR_ZENITH"), 0, 90),
         preview_url=preview_url(umm),
+        files=data_files(umm),
+        dataset_url=dataset_url(umm),
     )
+
+
+# What each of EMIT's files holds, by the part of its name after "EMIT_L2A_".
+FILE_LABELS = {
+    "RFL": "Surface reflectance",
+    "RFLUNCERT": "Reflectance uncertainty",
+    "MASK": "Cloud and quality masks",
+}
+
+
+def data_files(umm: dict[str, Any]) -> list[DataFile]:
+    """
+    The scene's data files: their https download links, with sizes from the record. NASA asks for
+    an Earthdata login when one is opened, so each user logs in with their own free account.
+    """
+    sizes: dict[str, int] = {}
+    granule = umm.get("DataGranule")
+    archived = granule.get("ArchiveAndDistributionInformation") if isinstance(granule, dict) else None
+    for item in archived if isinstance(archived, list) else []:
+        if isinstance(item, dict) and isinstance(item.get("SizeInBytes"), int):
+            sizes[str(item.get("Name"))] = item["SizeInBytes"]
+
+    files: list[DataFile] = []
+    links = umm.get("RelatedUrls")
+    for link in links if isinstance(links, list) else []:
+        if not isinstance(link, dict) or link.get("Type") != "GET DATA":
+            continue
+        url = link.get("URL")
+        if not isinstance(url, str) or not url.startswith("https://"):
+            continue
+        name = url.rsplit("/", 1)[-1]
+        kind = name.removeprefix("EMIT_L2A_").split("_", 1)[0]
+        files.append(
+            DataFile(
+                name=name,
+                label=FILE_LABELS.get(kind, "Data file"),
+                url=url,
+                size_bytes=sizes.get(name),
+            )
+        )
+    return files
+
+
+def dataset_url(umm: dict[str, Any]) -> str | None:
+    """The DOI link of the scene's dataset, such as https://doi.org/10.5067/EMIT/EMITL2ARFL.002."""
+    doi = attribute(umm, "Identifier_product_doi")
+    if isinstance(doi, str) and doi.startswith("10."):
+        return f"https://doi.org/{doi}"
+    return None
+
+
+def attribute(umm: dict[str, Any], name: str) -> object:
+    """The first value of one of the record's AdditionalAttributes, or None."""
+    attributes = umm.get("AdditionalAttributes")
+    if not isinstance(attributes, list):
+        return None
+    for item in attributes:
+        if isinstance(item, dict) and item.get("Name") == name:
+            values = item.get("Values")
+            return values[0] if isinstance(values, list) and values else None
+    return None
+
+
+def number_between(value: object, low: float, high: float) -> float | None:
+    """
+    A number from a record, or None when it is missing, not a number, or outside [low, high].
+    CloudCover comes as a number and SOLAR_ZENITH as text, such as "51.33".
+    """
+    if isinstance(value, bool) or not isinstance(value, (int, float, str)):
+        return None
+    try:
+        number = float(value)
+    except ValueError:
+        return None
+    return number if low <= number <= high else None
 
 
 def preview_url(umm: dict[str, Any]) -> str | None:

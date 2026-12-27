@@ -67,6 +67,9 @@ def test_a_scene_record_becomes_an_observation():
     assert observation.sensor == "EMIT"
     assert observation.archive == "NASA Earthdata"
     assert observation.collected_on == date(2024, 3, 25)
+    assert observation.collected_at == datetime(2024, 3, 25, 22, 33, 28, tzinfo=UTC)
+    assert observation.cloud_cover_percent == 17
+    assert observation.solar_zenith_deg == 49.80
     # CMR repeats the first corner at the end; the website's contract doesn't.
     assert observation.footprint == [
         (-118.6561, 36.8895),
@@ -93,6 +96,99 @@ def test_every_saved_scene_has_its_public_preview(version):
             "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-public/"
             f"EMITL2ARFL.{version}/{observation.id}/{observation.id}.png"
         )
+
+
+def test_a_scene_lists_its_data_files_with_sizes_and_its_dataset():
+    _, observation = emit.to_observation(cmr_answer("002")["items"][-1])
+    base = (
+        "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/EMITL2ARFL.002/"
+        "EMIT_L2A_RFL_002_20240325T223328/"
+    )
+    assert [file.model_dump() for file in observation.files] == [
+        {
+            "name": "EMIT_L2A_RFL_002_20240325T223328.nc",
+            "label": "Surface reflectance",
+            "url": base + "EMIT_L2A_RFL_002_20240325T223328.nc",
+            "size_bytes": observation.files[0].size_bytes,
+        },
+        {
+            "name": "EMIT_L2A_RFLUNCERT_002_20240325T223328.nc",
+            "label": "Reflectance uncertainty",
+            "url": base + "EMIT_L2A_RFLUNCERT_002_20240325T223328.nc",
+            "size_bytes": observation.files[1].size_bytes,
+        },
+    ]
+    assert all(file.size_bytes and file.size_bytes > 1_000_000_000 for file in observation.files)
+    assert observation.dataset_url == "https://doi.org/10.5067/EMIT/EMITL2ARFL.002"
+
+
+def test_version_001_scenes_also_list_their_mask_file():
+    _, observation = emit.to_observation(cmr_answer("001")["items"][0])
+    assert [file.label for file in observation.files] == [
+        "Surface reflectance",
+        "Cloud and quality masks",
+        "Reflectance uncertainty",
+    ]
+    assert observation.dataset_url == "https://doi.org/10.5067/EMIT/EMITL2ARFL.001"
+
+
+def test_files_skip_links_a_browser_cannot_use_and_keep_unknown_sizes_empty():
+    record = copy.deepcopy(cmr_answer("002")["items"][-1])
+    umm = record["umm"]
+    umm["RelatedUrls"] = [
+        {"Type": "GET DATA", "URL": "https://example.org/EMIT_L2A_RFL_X.nc"},
+        {"Type": "GET DATA", "URL": "https://example.org/EMIT_L2A_NEW_X.nc"},
+        {"Type": "GET DATA VIA DIRECT ACCESS", "URL": "s3://bucket/EMIT_L2A_RFL_X.nc"},
+        {"Type": "GET DATA", "URL": "ftp://example.org/EMIT_L2A_RFL_X.nc"},
+        {"Type": "GET DATA"},
+        "not a link",
+    ]
+    umm["DataGranule"] = "not a dict"
+    del umm["AdditionalAttributes"]
+
+    _, observation = emit.to_observation(record)
+    assert [(file.name, file.label, file.size_bytes) for file in observation.files] == [
+        ("EMIT_L2A_RFL_X.nc", "Surface reflectance", None),
+        ("EMIT_L2A_NEW_X.nc", "Data file", None),
+    ]
+    assert observation.dataset_url is None
+
+
+@pytest.mark.parametrize(
+    ("cloud_cover", "solar_zenith", "expected"),
+    [
+        (0, "0", (0, 0)),
+        (100, "89.9", (100, 89.9)),
+        (12.5, "40", (12.5, 40)),
+        (None, None, (None, None)),
+        (-1, "-5", (None, None)),
+        (101, "91", (None, None)),
+        ("lots", "high", (None, None)),
+        (True, ["40"], (None, None)),
+    ],
+)
+def test_cloud_cover_and_sun_angle_are_kept_only_when_they_make_sense(
+    cloud_cover, solar_zenith, expected
+):
+    record = copy.deepcopy(cmr_answer("002")["items"][-1])
+    umm = record["umm"]
+    umm["CloudCover"] = cloud_cover
+    for item in umm["AdditionalAttributes"]:
+        if item["Name"] == "SOLAR_ZENITH":
+            item["Values"] = [solar_zenith]
+
+    _, observation = emit.to_observation(record)
+    assert (observation.cloud_cover_percent, observation.solar_zenith_deg) == expected
+
+
+def test_a_scene_without_cloud_cover_or_sun_angle_is_kept():
+    record = copy.deepcopy(cmr_answer("002")["items"][-1])
+    del record["umm"]["CloudCover"]
+    del record["umm"]["AdditionalAttributes"]
+
+    _, observation = emit.to_observation(record)
+    assert observation.id == "EMIT_L2A_RFL_002_20240325T223328"
+    assert (observation.cloud_cover_percent, observation.solar_zenith_deg) == (None, None)
 
 
 def _without_https_preview(links: list) -> list:

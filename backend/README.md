@@ -47,11 +47,13 @@ tests/
 
 The scenes come from NASA's [Common Metadata Repository](https://cmr.earthdata.nasa.gov/search) (CMR), the public catalogue behind Earthdata Search. Searching it needs no login. The backend asks it for EMIT's surface reflectance scenes (`EMITL2ARFL`) that touch a circle around the search point, within the chosen dates (whole days in UTC).
 
-- **Two versions.** Version 002 is NASA's improved reprocessing and gets the new scenes, but in November 2026 it still lacked most of 2025 and January to July 2026. Version 001 covers August 2022 to August 2026, then stops. The backend searches both and keeps a scene found in both once, as version 002. Each result's `id` shows its version.
+- **Two versions.** Version 002 is NASA's improved reprocessing and gets the new scenes. NASA is still reprocessing older scenes into it, so in December 2026 it had about 94% of version 001's scenes from 2022 to 2025, but only about 62% of those from January to August 2026. Version 001 covers August 2022 to August 2026, then stops. The backend searches both and keeps a scene found in both once, as version 002. Each result's `id` shows its version.
 - **At most 100 scenes per search: the newest ones,** sorted closest first, then newest.
 - **Exact radius and dates.** NASA's matches are checked again. A scene is dropped when its outline lies farther from the search point than the radius, or when its date (in UTC) is outside the chosen dates.
 - **EMIT's instrument properties** are the same for every scene: 60 m pixels and 285 bands from 380 to 2500 nm.
 - **No place names.** NASA's records don't have them, so `place` holds the coordinates of the scene's centre.
+- **Time, cloud cover and sun angle.** `collectedAt` is the start time in UTC. `cloudCoverPercent` is NASA's `CloudCover` estimate for the whole scene, and `solarZenithDeg` is the record's `SOLAR_ZENITH`: the sun's angle from straight overhead. Either is `null` when the record lacks it or the value makes no sense.
+- **Files.** `files` lists the scene's data files (the `GET DATA` https links), each with a plain label and its size from the record. Opening one at NASA needs an Earthdata login, which each user does with their own account; the backend never downloads them. `datasetUrl` is the dataset's DOI link.
 - **Previews.** `previewUrl` is the https link to NASA's colour preview of the scene, a PNG that needs no login. The backend only passes the link on; the website loads the image straight from NASA. It is `null` when a record has no such link.
 - **Other sensors find nothing.** A search limited to other sensors, smaller pixels or more bands returns an empty list without asking NASA.
 - If NASA's service fails, the API answers with status 502 and a short message.

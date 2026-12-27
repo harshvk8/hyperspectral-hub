@@ -28,7 +28,8 @@ Each scene also shows a simple preview image, so a researcher can judge whether 
 
 - Search around a place within a chosen radius. Type its name in the search bar, enter a latitude and longitude, or click the map.
 - Filter by collection date, sensor, spatial resolution and spectral resolution.
-- See the matches as a list and as footprints on the map. Select one to see its preview image from NASA and its five features.
+- See the matches as a list and as footprints on the map, with each scene's cloud cover. Select one to see its preview image from NASA, its five features, the time it was taken, its cloud cover and the sun's height.
+- Download a scene's data files from NASA, with each file's size shown. NASA asks for a free Earthdata login.
 - Log in or create an account from the Account button, with a Google account or an email and password. Accounts run on Firebase Authentication.
 - Works from a laptop down to a phone.
 
@@ -41,6 +42,7 @@ The scenes are **real NASA EMIT scenes**, which the Python backend finds in NASA
 - [x] Python backend with a search endpoint, on NASA's EMIT scenes
 - [x] Connect the website to the backend, so it shows real EMIT scenes
 - [x] Previews from the archives' browse images (NASA's, for EMIT)
+- [x] Scene details (time, cloud cover, sun height) and download links to NASA
 - [ ] More archives, such as USGS and EnMAP
 - [ ] A write-up of what can and cannot be standardized across platforms
 

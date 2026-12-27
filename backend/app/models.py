@@ -5,7 +5,7 @@ It mirrors frontend/src/types/observation.ts: the same fields, with the same cam
 JSON. Python code uses the snake_case names. If you change one side, change the other.
 """
 
-from datetime import date
+from datetime import date, datetime
 from typing import Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -30,6 +30,15 @@ class Coordinates(Model):
     lon: float = Field(ge=-180, le=180)
 
 
+class DataFile(Model):
+    """One of a scene's data files at its archive."""
+
+    name: str
+    label: str = Field(description="What the file holds, in plain words.")
+    url: str = Field(description="Download link. The archive asks the user to log in.")
+    size_bytes: int | None = Field(default=None, ge=0, description="Null when unknown.")
+
+
 class Observation(Model):
     """
     One hyperspectral acquisition, described by the small set of features that every archive can
@@ -41,6 +50,10 @@ class Observation(Model):
     archive: str = Field(description="Archive that hosts the data.")
     place: str = Field(description="Human-readable place name.")
     collected_on: date
+    collected_at: datetime | None = Field(
+        default=None,
+        description="When collection started, in UTC; null when the archive gives only a date.",
+    )
     footprint: list[Position] = Field(
         description="Outline of the scene: its corners in order, without repeating the first."
     )
@@ -49,12 +62,32 @@ class Observation(Model):
     wavelength_nm: tuple[float, float] = Field(
         description="Shortest and longest wavelength covered, in nanometres."
     )
+    cloud_cover_percent: float | None = Field(
+        default=None,
+        ge=0,
+        le=100,
+        description="Share of the scene covered by cloud, as the archive estimates it; null if unknown.",
+    )
+    solar_zenith_deg: float | None = Field(
+        default=None,
+        ge=0,
+        le=90,
+        description="The sun's angle from straight overhead at the scene, in degrees; null if unknown.",
+    )
     preview_url: str | None = Field(
         default=None,
         description=(
             "Link to the archive's colour preview image of the scene, which needs no login; "
             "null when there is none."
         ),
+    )
+    files: list[DataFile] = Field(
+        default_factory=list,
+        description="The scene's data files. Downloading them needs a login at the archive.",
+    )
+    dataset_url: str | None = Field(
+        default=None,
+        description="Page about the dataset the scene belongs to (its DOI); null when unknown.",
     )
 
 

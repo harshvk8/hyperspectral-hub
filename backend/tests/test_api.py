@@ -15,11 +15,16 @@ WEBSITE_FIELDS = {
     "archive",
     "place",
     "collectedOn",
+    "collectedAt",
     "footprint",
     "pixelSizeM",
     "bands",
     "wavelengthNm",
+    "cloudCoverPercent",
+    "solarZenithDeg",
     "previewUrl",
+    "files",
+    "datasetUrl",
     "center",
     "distanceKm",
 }
@@ -52,12 +57,20 @@ def test_results_have_the_websites_shape(api_with, cmr):
     assert result["sensor"] == "EMIT"
     assert result["archive"] == "NASA Earthdata"
     assert result["collectedOn"] == "2024-03-25"
+    assert result["collectedAt"] == "2024-03-25T22:33:40Z"
+    assert (result["cloudCoverPercent"], result["solarZenithDeg"]) == (45, 50.57)
     assert len(result["footprint"]) == 4
     assert all(len(corner) == 2 for corner in result["footprint"])
     assert set(result["center"]) == {"lat", "lon"}
     assert result["place"].endswith("° W")
     assert (result["pixelSizeM"], result["bands"], result["wavelengthNm"]) == (60, 285, [380, 2500])
     assert result["distanceKm"] == 0
+    assert result["datasetUrl"] == "https://doi.org/10.5067/EMIT/EMITL2ARFL.002"
+    assert [(file["label"], file["sizeBytes"]) for file in result["files"]] == [
+        ("Surface reflectance", 1876560138),
+        ("Reflectance uncertainty", 1851119557),
+    ]
+    assert all(set(file) == {"name", "label", "url", "sizeBytes"} for file in result["files"])
     # The public preview link, not a signed one that would expire.
     assert result["previewUrl"] == (
         "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-public/EMITL2ARFL.002/"
