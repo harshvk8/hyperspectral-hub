@@ -151,6 +151,10 @@ activemq-data/
 
 # Environments
 .env
+# Other env files (.env.local, .env.production, ...) can hold secrets such as API tokens too.
+# Keep only the placeholder example under version control.
+.env.*
+!.env.example
 .envrc
 .venv
 env/

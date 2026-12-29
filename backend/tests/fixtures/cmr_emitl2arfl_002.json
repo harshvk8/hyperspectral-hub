@@ -1,0 +1,705 @@
+{
+ "hits": 3,
+ "took": 71,
+ "items": [
+  {
+   "meta": {
+    "concept-type": "granule",
+    "concept-id": "G4386615006-LPCLOUD",
+    "revision-id": 1,
+    "native-id": "EMIT_L2A_RFL_002_20240325T223352",
+    "collection-concept-id": "C4079844428-LPCLOUD",
+    "provider-id": "LPCLOUD",
+    "format": "application/vnd.nasa.cmr.umm+json",
+    "revision-date": "2026-10-24T06:51:40.400Z"
+   },
+   "umm": {
+    "TemporalExtent": {
+     "RangeDateTime": {
+      "BeginningDateTime": "2024-03-25T22:33:52Z",
+      "EndingDateTime": "2024-03-25T22:34:03Z"
+     }
+    },
+    "GranuleUR": "EMIT_L2A_RFL_002_20240325T223352",
+    "AdditionalAttributes": [
+     {
+      "Name": "SOFTWARE_BUILD_VERSION",
+      "Values": [
+       "020004"
+      ]
+     },
+     {
+      "Name": "SOFTWARE_DELIVERY_VERSION",
+      "Values": [
+       "020004"
+      ]
+     },
+     {
+      "Name": "Identifier_product_doi_authority",
+      "Values": [
+       "https://doi.org"
+      ]
+     },
+     {
+      "Name": "Identifier_product_doi",
+      "Values": [
+       "10.5067/EMIT/EMITL2ARFL.002"
+      ]
+     },
+     {
+      "Name": "ORBIT",
+      "Values": [
+       "2408515"
+      ]
+     },
+     {
+      "Name": "ORBIT_SEGMENT",
+      "Values": [
+       "0"
+      ]
+     },
+     {
+      "Name": "SCENE",
+      "Values": [
+       "5"
+      ]
+     },
+     {
+      "Name": "SOLAR_ZENITH",
+      "Values": [
+       "51.33"
+      ]
+     },
+     {
+      "Name": "SOLAR_AZIMUTH",
+      "Values": [
+       "236.17"
+      ]
+     }
+    ],
+    "SpatialExtent": {
+     "HorizontalSpatialDomain": {
+      "Geometry": {
+       "GPolygons": [
+        {
+         "Boundary": {
+          "Points": [
+           {
+            "Longitude": -117.26474312626458,
+            "Latitude": 37.862796768222225
+           },
+           {
+            "Longitude": -116.64316785356012,
+            "Latitude": 37.31953803287281
+           },
+           {
+            "Longitude": -115.9358500319503,
+            "Latitude": 37.79352156627608
+           },
+           {
+            "Longitude": -116.55598117552131,
+            "Latitude": 38.34043967650988
+           },
+           {
+            "Longitude": -117.26474312626458,
+            "Latitude": 37.862796768222225
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    },
+    "ProviderDates": [
+     {
+      "Date": "2026-10-24T06:43:43Z",
+      "Type": "Update"
+     }
+    ],
+    "CollectionReference": {
+     "ShortName": "EMITL2ARFL",
+     "Version": "002"
+    },
+    "PGEVersionClass": {
+     "PGEName": "emit-sds-l2a",
+     "PGEVersion": "v2.0.3"
+    },
+    "RelatedUrls": [
+     {
+      "URL": "https://opendap.earthdata.nasa.gov/collections/C4079844428-LPCLOUD/granules/EMIT_L2A_RFL_002_20240325T223352",
+      "Type": "USE SERVICE API",
+      "Subtype": "OPENDAP DATA",
+      "Description": "OPeNDAP request URL"
+     },
+     {
+      "URL": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/EMITL2ARFL.002/EMIT_L2A_RFL_002_20240325T223352/EMIT_L2A_RFL_002_20240325T223352.nc",
+      "Description": "Download EMIT_L2A_RFL_002_20240325T223352.nc",
+      "Type": "GET DATA"
+     },
+     {
+      "URL": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/EMITL2ARFL.002/EMIT_L2A_RFL_002_20240325T223352/EMIT_L2A_RFLUNCERT_002_20240325T223352.nc",
+      "Description": "Download EMIT_L2A_RFLUNCERT_002_20240325T223352.nc",
+      "Type": "GET DATA"
+     },
+     {
+      "URL": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-public/EMITL2ARFL.002/EMIT_L2A_RFL_002_20240325T223352/EMIT_L2A_RFL_002_20240325T223352.png",
+      "Description": "Download EMIT_L2A_RFL_002_20240325T223352.png",
+      "Type": "GET RELATED VISUALIZATION"
+     },
+     {
+      "URL": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/EMITL2ARFL.002/EMIT_L2A_RFL_002_20240325T223352/EMIT_L2A_RFL_002_20240325T223352.cmr.json",
+      "Description": "Download EMIT_L2A_RFL_002_20240325T223352.cmr.json",
+      "Type": "EXTENDED METADATA"
+     },
+     {
+      "URL": "s3://lp-prod-protected/EMITL2ARFL.002/EMIT_L2A_RFL_002_20240325T223352/EMIT_L2A_RFL_002_20240325T223352.nc",
+      "Description": "This link provides direct download access via S3 to the granule",
+      "Type": "GET DATA VIA DIRECT ACCESS"
+     },
+     {
+      "URL": "s3://lp-prod-protected/EMITL2ARFL.002/EMIT_L2A_RFL_002_20240325T223352/EMIT_L2A_RFLUNCERT_002_20240325T223352.nc",
+      "Description": "This link provides direct download access via S3 to the granule",
+      "Type": "GET DATA VIA DIRECT ACCESS"
+     },
+     {
+      "URL": "s3://lp-prod-public/EMITL2ARFL.002/EMIT_L2A_RFL_002_20240325T223352/EMIT_L2A_RFL_002_20240325T223352.png",
+      "Description": "This link provides direct download access via S3 to the granule",
+      "Type": "GET RELATED VISUALIZATION"
+     },
+     {
+      "URL": "s3://lp-prod-protected/EMITL2ARFL.002/EMIT_L2A_RFL_002_20240325T223352/EMIT_L2A_RFL_002_20240325T223352.cmr.json",
+      "Description": "This link provides direct download access via S3 to the granule",
+      "Type": "EXTENDED METADATA"
+     },
+     {
+      "URL": "https://data.lpdaac.earthdatacloud.nasa.gov/s3credentials",
+      "Description": "api endpoint to retrieve temporary credentials valid for same-region direct s3 access",
+      "Type": "VIEW RELATED INFORMATION"
+     }
+    ],
+    "CloudCover": 94,
+    "DataGranule": {
+     "DayNightFlag": "Day",
+     "ArchiveAndDistributionInformation": [
+      {
+       "Name": "EMIT_L2A_RFL_002_20240325T223352.nc",
+       "SizeInBytes": 1876553203,
+       "Format": "NETCDF-4",
+       "Checksum": {
+        "Value": "11ebb60078f62f1aa04c4e6422f64f417a39416112107fc8991270c48ba6443662d889d1ed7719d6a2206a903fc0139b257148302fac641159b2f46e397b3f3d",
+        "Algorithm": "SHA-512"
+       }
+      },
+      {
+       "Name": "EMIT_L2A_RFLUNCERT_002_20240325T223352.nc",
+       "SizeInBytes": 1851112622,
+       "Format": "NETCDF-4",
+       "Checksum": {
+        "Value": "17ae2393229aa38bf5540e3018e94bc57a6c11348d52d9fdab7c60110a5610070802f625ee74468513e288c0f266078ebc9d977f684f4e45cb77e4692f2a8b56",
+        "Algorithm": "SHA-512"
+       }
+      },
+      {
+       "Name": "EMIT_L2A_RFL_002_20240325T223352.png",
+       "SizeInBytes": 870856,
+       "Format": "PNG",
+       "Checksum": {
+        "Value": "d3f90d42ed5e1023ebe6a487313c945f8d842ec4c17490774f348848d5003f65cc26abd121ad8cac09c5960df2e1480f499c83a963b5ef3ba84de2ec1560aa7f",
+        "Algorithm": "SHA-512"
+       }
+      }
+     ],
+     "ProductionDateTime": "2026-10-24T06:43:43Z",
+     "Identifiers": [
+      {
+       "Identifier": "EMIT_L2A_RFL_002_20240325T223352",
+       "IdentifierType": "ProducerGranuleId"
+      }
+     ]
+    },
+    "Platforms": [
+     {
+      "ShortName": "ISS",
+      "Instruments": [
+       {
+        "ShortName": "EMIT Imaging Spectrometer"
+       }
+      ]
+     }
+    ],
+    "MetadataSpecification": {
+     "URL": "https://cdn.earthdata.nasa.gov/umm/granule/v1.6.7",
+     "Name": "UMM-G",
+     "Version": "1.6.7"
+    }
+   }
+  },
+  {
+   "meta": {
+    "concept-type": "granule",
+    "concept-id": "G4386614179-LPCLOUD",
+    "revision-id": 1,
+    "native-id": "EMIT_L2A_RFL_002_20240325T223340",
+    "collection-concept-id": "C4079844428-LPCLOUD",
+    "provider-id": "LPCLOUD",
+    "format": "application/vnd.nasa.cmr.umm+json",
+    "revision-date": "2026-10-24T06:50:40.135Z"
+   },
+   "umm": {
+    "TemporalExtent": {
+     "RangeDateTime": {
+      "BeginningDateTime": "2024-03-25T22:33:40Z",
+      "EndingDateTime": "2024-03-25T22:33:52Z"
+     }
+    },
+    "GranuleUR": "EMIT_L2A_RFL_002_20240325T223340",
+    "AdditionalAttributes": [
+     {
+      "Name": "SOFTWARE_BUILD_VERSION",
+      "Values": [
+       "020004"
+      ]
+     },
+     {
+      "Name": "SOFTWARE_DELIVERY_VERSION",
+      "Values": [
+       "020004"
+      ]
+     },
+     {
+      "Name": "Identifier_product_doi_authority",
+      "Values": [
+       "https://doi.org"
+      ]
+     },
+     {
+      "Name": "Identifier_product_doi",
+      "Values": [
+       "10.5067/EMIT/EMITL2ARFL.002"
+      ]
+     },
+     {
+      "Name": "ORBIT",
+      "Values": [
+       "2408515"
+      ]
+     },
+     {
+      "Name": "ORBIT_SEGMENT",
+      "Values": [
+       "0"
+      ]
+     },
+     {
+      "Name": "SCENE",
+      "Values": [
+       "4"
+      ]
+     },
+     {
+      "Name": "SOLAR_ZENITH",
+      "Values": [
+       "50.57"
+      ]
+     },
+     {
+      "Name": "SOLAR_AZIMUTH",
+      "Values": [
+       "235.76"
+      ]
+     }
+    ],
+    "SpatialExtent": {
+     "HorizontalSpatialDomain": {
+      "Geometry": {
+       "GPolygons": [
+        {
+         "Boundary": {
+          "Points": [
+           {
+            "Longitude": -117.9646359318508,
+            "Latitude": 37.37966827023275
+           },
+           {
+            "Longitude": -117.33985271550705,
+            "Latitude": 36.84068219778882
+           },
+           {
+            "Longitude": -116.64371568627854,
+            "Latitude": 37.31916636456051
+           },
+           {
+            "Longitude": -117.26529170103042,
+            "Latitude": 37.86242480769312
+           },
+           {
+            "Longitude": -117.9646359318508,
+            "Latitude": 37.37966827023275
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    },
+    "ProviderDates": [
+     {
+      "Date": "2026-10-24T06:43:48Z",
+      "Type": "Update"
+     }
+    ],
+    "CollectionReference": {
+     "ShortName": "EMITL2ARFL",
+     "Version": "002"
+    },
+    "PGEVersionClass": {
+     "PGEName": "emit-sds-l2a",
+     "PGEVersion": "v2.0.3"
+    },
+    "RelatedUrls": [
+     {
+      "URL": "https://opendap.earthdata.nasa.gov/collections/C4079844428-LPCLOUD/granules/EMIT_L2A_RFL_002_20240325T223340",
+      "Type": "USE SERVICE API",
+      "Subtype": "OPENDAP DATA",
+      "Description": "OPeNDAP request URL"
+     },
+     {
+      "URL": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/EMITL2ARFL.002/EMIT_L2A_RFL_002_20240325T223340/EMIT_L2A_RFL_002_20240325T223340.nc",
+      "Description": "Download EMIT_L2A_RFL_002_20240325T223340.nc",
+      "Type": "GET DATA"
+     },
+     {
+      "URL": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/EMITL2ARFL.002/EMIT_L2A_RFL_002_20240325T223340/EMIT_L2A_RFLUNCERT_002_20240325T223340.nc",
+      "Description": "Download EMIT_L2A_RFLUNCERT_002_20240325T223340.nc",
+      "Type": "GET DATA"
+     },
+     {
+      "URL": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-public/EMITL2ARFL.002/EMIT_L2A_RFL_002_20240325T223340/EMIT_L2A_RFL_002_20240325T223340.png",
+      "Description": "Download EMIT_L2A_RFL_002_20240325T223340.png",
+      "Type": "GET RELATED VISUALIZATION"
+     },
+     {
+      "URL": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/EMITL2ARFL.002/EMIT_L2A_RFL_002_20240325T223340/EMIT_L2A_RFL_002_20240325T223340.cmr.json",
+      "Description": "Download EMIT_L2A_RFL_002_20240325T223340.cmr.json",
+      "Type": "EXTENDED METADATA"
+     },
+     {
+      "URL": "s3://lp-prod-protected/EMITL2ARFL.002/EMIT_L2A_RFL_002_20240325T223340/EMIT_L2A_RFL_002_20240325T223340.nc",
+      "Description": "This link provides direct download access via S3 to the granule",
+      "Type": "GET DATA VIA DIRECT ACCESS"
+     },
+     {
+      "URL": "s3://lp-prod-protected/EMITL2ARFL.002/EMIT_L2A_RFL_002_20240325T223340/EMIT_L2A_RFLUNCERT_002_20240325T223340.nc",
+      "Description": "This link provides direct download access via S3 to the granule",
+      "Type": "GET DATA VIA DIRECT ACCESS"
+     },
+     {
+      "URL": "s3://lp-prod-public/EMITL2ARFL.002/EMIT_L2A_RFL_002_20240325T223340/EMIT_L2A_RFL_002_20240325T223340.png",
+      "Description": "This link provides direct download access via S3 to the granule",
+      "Type": "GET RELATED VISUALIZATION"
+     },
+     {
+      "URL": "s3://lp-prod-protected/EMITL2ARFL.002/EMIT_L2A_RFL_002_20240325T223340/EMIT_L2A_RFL_002_20240325T223340.cmr.json",
+      "Description": "This link provides direct download access via S3 to the granule",
+      "Type": "EXTENDED METADATA"
+     },
+     {
+      "URL": "https://data.lpdaac.earthdatacloud.nasa.gov/s3credentials",
+      "Description": "api endpoint to retrieve temporary credentials valid for same-region direct s3 access",
+      "Type": "VIEW RELATED INFORMATION"
+     }
+    ],
+    "CloudCover": 45,
+    "DataGranule": {
+     "DayNightFlag": "Day",
+     "ArchiveAndDistributionInformation": [
+      {
+       "Name": "EMIT_L2A_RFL_002_20240325T223340.nc",
+       "SizeInBytes": 1876560138,
+       "Format": "NETCDF-4",
+       "Checksum": {
+        "Value": "69c920037b83427ce09b2e2273234d5aafb804fe54329581b5c3792453f928673fd4486382980cb6dc1a91a56c353d025113f199ddd1a081dadb40f2ff555804",
+        "Algorithm": "SHA-512"
+       }
+      },
+      {
+       "Name": "EMIT_L2A_RFLUNCERT_002_20240325T223340.nc",
+       "SizeInBytes": 1851119557,
+       "Format": "NETCDF-4",
+       "Checksum": {
+        "Value": "033e00d51db819563588db7c2bcbcb4088a2059d49060807fcb6638e75c075a038acba440a188838b12227259f135883673938624f90fd74cab65d50797fd9d7",
+        "Algorithm": "SHA-512"
+       }
+      },
+      {
+       "Name": "EMIT_L2A_RFL_002_20240325T223340.png",
+       "SizeInBytes": 2190911,
+       "Format": "PNG",
+       "Checksum": {
+        "Value": "afbfa1076ef27907bd39fcea0cdd5dd79a14c68942f607c47968d2e91d1ae4331643d72c5798e3d823710fd858ede0e4d2048e1f838af05aed3cdb8163b5b2e9",
+        "Algorithm": "SHA-512"
+       }
+      }
+     ],
+     "ProductionDateTime": "2026-10-24T06:43:48Z",
+     "Identifiers": [
+      {
+       "Identifier": "EMIT_L2A_RFL_002_20240325T223340",
+       "IdentifierType": "ProducerGranuleId"
+      }
+     ]
+    },
+    "Platforms": [
+     {
+      "ShortName": "ISS",
+      "Instruments": [
+       {
+        "ShortName": "EMIT Imaging Spectrometer"
+       }
+      ]
+     }
+    ],
+    "MetadataSpecification": {
+     "URL": "https://cdn.earthdata.nasa.gov/umm/granule/v1.6.7",
+     "Name": "UMM-G",
+     "Version": "1.6.7"
+    }
+   }
+  },
+  {
+   "meta": {
+    "concept-type": "granule",
+    "concept-id": "G4386614176-LPCLOUD",
+    "revision-id": 1,
+    "native-id": "EMIT_L2A_RFL_002_20240325T223328",
+    "collection-concept-id": "C4079844428-LPCLOUD",
+    "provider-id": "LPCLOUD",
+    "format": "application/vnd.nasa.cmr.umm+json",
+    "revision-date": "2026-10-24T06:50:39.881Z"
+   },
+   "umm": {
+    "TemporalExtent": {
+     "RangeDateTime": {
+      "BeginningDateTime": "2024-03-25T22:33:28Z",
+      "EndingDateTime": "2024-03-25T22:33:40Z"
+     }
+    },
+    "GranuleUR": "EMIT_L2A_RFL_002_20240325T223328",
+    "AdditionalAttributes": [
+     {
+      "Name": "SOFTWARE_BUILD_VERSION",
+      "Values": [
+       "020004"
+      ]
+     },
+     {
+      "Name": "SOFTWARE_DELIVERY_VERSION",
+      "Values": [
+       "020004"
+      ]
+     },
+     {
+      "Name": "Identifier_product_doi_authority",
+      "Values": [
+       "https://doi.org"
+      ]
+     },
+     {
+      "Name": "Identifier_product_doi",
+      "Values": [
+       "10.5067/EMIT/EMITL2ARFL.002"
+      ]
+     },
+     {
+      "Name": "ORBIT",
+      "Values": [
+       "2408515"
+      ]
+     },
+     {
+      "Name": "ORBIT_SEGMENT",
+      "Values": [
+       "0"
+      ]
+     },
+     {
+      "Name": "SCENE",
+      "Values": [
+       "3"
+      ]
+     },
+     {
+      "Name": "SOLAR_ZENITH",
+      "Values": [
+       "49.80"
+      ]
+     },
+     {
+      "Name": "SOLAR_AZIMUTH",
+      "Values": [
+       "235.37"
+      ]
+     }
+    ],
+    "SpatialExtent": {
+     "HorizontalSpatialDomain": {
+      "Geometry": {
+       "GPolygons": [
+        {
+         "Boundary": {
+          "Points": [
+           {
+            "Longitude": -118.65607837625289,
+            "Latitude": 36.889543174136804
+           },
+           {
+            "Longitude": -118.02986502481745,
+            "Latitude": 36.35694892855106
+           },
+           {
+            "Longitude": -117.34043422472998,
+            "Latitude": 36.840302980075315
+           },
+           {
+            "Longitude": -117.96518059189714,
+            "Latitude": 37.379287627325716
+           },
+           {
+            "Longitude": -118.65607837625289,
+            "Latitude": 36.889543174136804
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    },
+    "ProviderDates": [
+     {
+      "Date": "2026-10-24T06:43:49Z",
+      "Type": "Update"
+     }
+    ],
+    "CollectionReference": {
+     "ShortName": "EMITL2ARFL",
+     "Version": "002"
+    },
+    "PGEVersionClass": {
+     "PGEName": "emit-sds-l2a",
+     "PGEVersion": "v2.0.3"
+    },
+    "RelatedUrls": [
+     {
+      "URL": "https://opendap.earthdata.nasa.gov/collections/C4079844428-LPCLOUD/granules/EMIT_L2A_RFL_002_20240325T223328",
+      "Type": "USE SERVICE API",
+      "Subtype": "OPENDAP DATA",
+      "Description": "OPeNDAP request URL"
+     },
+     {
+      "URL": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/EMITL2ARFL.002/EMIT_L2A_RFL_002_20240325T223328/EMIT_L2A_RFL_002_20240325T223328.nc",
+      "Description": "Download EMIT_L2A_RFL_002_20240325T223328.nc",
+      "Type": "GET DATA"
+     },
+     {
+      "URL": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/EMITL2ARFL.002/EMIT_L2A_RFL_002_20240325T223328/EMIT_L2A_RFLUNCERT_002_20240325T223328.nc",
+      "Description": "Download EMIT_L2A_RFLUNCERT_002_20240325T223328.nc",
+      "Type": "GET DATA"
+     },
+     {
+      "URL": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-public/EMITL2ARFL.002/EMIT_L2A_RFL_002_20240325T223328/EMIT_L2A_RFL_002_20240325T223328.png",
+      "Description": "Download EMIT_L2A_RFL_002_20240325T223328.png",
+      "Type": "GET RELATED VISUALIZATION"
+     },
+     {
+      "URL": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/EMITL2ARFL.002/EMIT_L2A_RFL_002_20240325T223328/EMIT_L2A_RFL_002_20240325T223328.cmr.json",
+      "Description": "Download EMIT_L2A_RFL_002_20240325T223328.cmr.json",
+      "Type": "EXTENDED METADATA"
+     },
+     {
+      "URL": "s3://lp-prod-protected/EMITL2ARFL.002/EMIT_L2A_RFL_002_20240325T223328/EMIT_L2A_RFL_002_20240325T223328.nc",
+      "Description": "This link provides direct download access via S3 to the granule",
+      "Type": "GET DATA VIA DIRECT ACCESS"
+     },
+     {
+      "URL": "s3://lp-prod-protected/EMITL2ARFL.002/EMIT_L2A_RFL_002_20240325T223328/EMIT_L2A_RFLUNCERT_002_20240325T223328.nc",
+      "Description": "This link provides direct download access via S3 to the granule",
+      "Type": "GET DATA VIA DIRECT ACCESS"
+     },
+     {
+      "URL": "s3://lp-prod-public/EMITL2ARFL.002/EMIT_L2A_RFL_002_20240325T223328/EMIT_L2A_RFL_002_20240325T223328.png",
+      "Description": "This link provides direct download access via S3 to the granule",
+      "Type": "GET RELATED VISUALIZATION"
+     },
+     {
+      "URL": "s3://lp-prod-protected/EMITL2ARFL.002/EMIT_L2A_RFL_002_20240325T223328/EMIT_L2A_RFL_002_20240325T223328.cmr.json",
+      "Description": "This link provides direct download access via S3 to the granule",
+      "Type": "EXTENDED METADATA"
+     },
+     {
+      "URL": "https://data.lpdaac.earthdatacloud.nasa.gov/s3credentials",
+      "Description": "api endpoint to retrieve temporary credentials valid for same-region direct s3 access",
+      "Type": "VIEW RELATED INFORMATION"
+     }
+    ],
+    "CloudCover": 17,
+    "DataGranule": {
+     "DayNightFlag": "Day",
+     "ArchiveAndDistributionInformation": [
+      {
+       "Name": "EMIT_L2A_RFL_002_20240325T223328.nc",
+       "SizeInBytes": 1876595787,
+       "Format": "NETCDF-4",
+       "Checksum": {
+        "Value": "2dae3cc49ccf0e99d5209cb649a8bc17e49d93973022a592a82b4e78b5b5c000cce41c3a72dbc84c6c3dea676c7164f23b732f62e6a3869c845dd09f70f2b21a",
+        "Algorithm": "SHA-512"
+       }
+      },
+      {
+       "Name": "EMIT_L2A_RFLUNCERT_002_20240325T223328.nc",
+       "SizeInBytes": 1851155206,
+       "Format": "NETCDF-4",
+       "Checksum": {
+        "Value": "f5c2339652ea19a1f7b2f245c98b8cdc8f7fffa7b8a0e4049610382cc88a35649d6186be5d5f1ddf9a996fee119ce2cf029ad76dee0bb4fea8c5f61d0ed91ab6",
+        "Algorithm": "SHA-512"
+       }
+      },
+      {
+       "Name": "EMIT_L2A_RFL_002_20240325T223328.png",
+       "SizeInBytes": 2312381,
+       "Format": "PNG",
+       "Checksum": {
+        "Value": "6de32376263d257435226e8cd6bfd44930a41fa8ad1a2bf9d7073bf83b5b66c3b40d5be2a61931d3be3bc9e2cdae5de269a180d2f8eb0fd632e769f16f643f79",
+        "Algorithm": "SHA-512"
+       }
+      }
+     ],
+     "ProductionDateTime": "2026-10-24T06:43:49Z",
+     "Identifiers": [
+      {
+       "Identifier": "EMIT_L2A_RFL_002_20240325T223328",
+       "IdentifierType": "ProducerGranuleId"
+      }
+     ]
+    },
+    "Platforms": [
+     {
+      "ShortName": "ISS",
+      "Instruments": [
+       {
+        "ShortName": "EMIT Imaging Spectrometer"
+       }
+      ]
+     }
+    ],
+    "MetadataSpecification": {
+     "URL": "https://cdn.earthdata.nasa.gov/umm/granule/v1.6.7",
+     "Name": "UMM-G",
+     "Version": "1.6.7"
+    }
+   }
+  }
+ ]
+}
