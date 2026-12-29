@@ -22,8 +22,8 @@ from typing import Any
 
 import httpx2
 
-from app.geo import center_of
-from app.models import Coordinates, DataFile, Observation, Position, SearchQuery
+from app.geo import center_of, place_name
+from app.models import DataFile, Observation, Position, SearchQuery
 
 CMR_GRANULES_URL = "https://cmr.earthdata.nasa.gov/search/granules.umm_json"
 
@@ -278,16 +278,6 @@ def preview_url(umm: dict[str, Any]) -> str | None:
         if isinstance(url, str) and url.startswith("https://"):
             return url
     return None
-
-
-def place_name(center: Coordinates) -> str:
-    """
-    NASA's records have no place names, so a scene's place is its centre, written the way the
-    website writes coordinates (formatCoordinates in frontend/src/utils/format.ts).
-    """
-    latitude = f"{abs(center.lat):.2f}° {'N' if center.lat >= 0 else 'S'}"
-    longitude = f"{abs(center.lon):.2f}° {'E' if center.lon >= 0 else 'W'}"
-    return f"{latitude}, {longitude}"
 
 
 async def _fetch(client: httpx2.AsyncClient, params: dict[str, str | int]) -> list[dict[str, Any]]:

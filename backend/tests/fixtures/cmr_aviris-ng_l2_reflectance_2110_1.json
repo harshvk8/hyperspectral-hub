@@ -1,0 +1,1266 @@
+{
+  "hits": 7,
+  "took": 1,
+  "items": [
+    {
+      "meta": {
+        "concept-type": "granule",
+        "concept-id": "G2773589312-ORNL_CLOUD",
+        "revision-id": 3,
+        "native-id": "AVIRIS-NG_L2_Reflectance.ang20220917t211723_rfl_v2aa1a_img.bin",
+        "collection-concept-id": "C2659129205-ORNL_CLOUD",
+        "provider-id": "ORNL_CLOUD",
+        "format": "application/echo10+xml",
+        "revision-date": "2023-09-28T20:54:42.136Z"
+      },
+      "umm": {
+        "TemporalExtent": {
+          "RangeDateTime": {
+            "BeginningDateTime": "2022-09-17T21:17:23.000Z",
+            "EndingDateTime": "2022-09-17T21:27:23.000Z"
+          }
+        },
+        "GranuleUR": "AVIRIS-NG_L2_Reflectance.ang20220917t211723_rfl_v2aa1a_img.bin",
+        "MeasuredParameters": [
+          {
+            "ParameterName": "ABSORPTION"
+          },
+          {
+            "ParameterName": "REFLECTANCE"
+          },
+          {
+            "ParameterName": "ABSORPTION"
+          }
+        ],
+        "SpatialExtent": {
+          "HorizontalSpatialDomain": {
+            "Geometry": {
+              "GPolygons": [
+                {
+                  "Boundary": {
+                    "Points": [
+                      {
+                        "Longitude": -118.4766159,
+                        "Latitude": 34.2839127
+                      },
+                      {
+                        "Longitude": -118.4632721,
+                        "Latitude": 34.2928085
+                      },
+                      {
+                        "Longitude": -118.5576401,
+                        "Latitude": 34.3728409
+                      },
+                      {
+                        "Longitude": -118.5705795,
+                        "Latitude": 34.364048
+                      },
+                      {
+                        "Longitude": -118.4766159,
+                        "Latitude": 34.2839127
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "ProviderDates": [
+          {
+            "Date": "2023-09-21T00:00:00.000Z",
+            "Type": "Insert"
+          },
+          {
+            "Date": "2023-09-28T20:44:07.000Z",
+            "Type": "Update"
+          }
+        ],
+        "CollectionReference": {
+          "ShortName": "AVIRIS-NG_L2_Reflectance_2110",
+          "Version": "1"
+        },
+        "RelatedUrls": [
+          {
+            "URL": "https://data.ornldaac.earthdata.nasa.gov/protected/aviris/AVIRIS-NG_L2_Reflectance/data/ang20220917t211723_rfl_v2aa1a_img.bin",
+            "Type": "GET DATA",
+            "Description": "Download ang20220917t211723_rfl_v2aa1a_img.bin"
+          },
+          {
+            "URL": "https://data.ornldaac.earthdata.nasa.gov/public/aviris/AVIRIS-NG_L2_Reflectance/data/ang20220917t211723_rfl_v2aa1a_img.bin.sha256",
+            "Type": "GET DATA",
+            "Description": "Download ang20220917t211723_rfl_v2aa1a_img.bin.sha256"
+          },
+          {
+            "URL": "s3://ornl-cumulus-prod-protected/aviris/AVIRIS-NG_L2_Reflectance/data/ang20220917t211723_rfl_v2aa1a_img.bin",
+            "Type": "GET DATA VIA DIRECT ACCESS",
+            "Description": "This link provides direct download access via S3 to the granule"
+          },
+          {
+            "URL": "https://daac.ornl.gov/AVIRIS/guides/AVIRIS-NG_L2_Reflectance.html",
+            "Type": "VIEW RELATED INFORMATION",
+            "Description": "ORNL DAAC Data Set Documentation"
+          },
+          {
+            "URL": "https://doi.org/10.3334/ORNLDAAC/2110",
+            "Type": "VIEW RELATED INFORMATION",
+            "Description": "Data set Landing Page DOI URL"
+          },
+          {
+            "URL": "https://daac.ornl.gov/daacdata/aviris/AVIRIS-NG_L2_Reflectance/comp/AVIRIS-NG_L2_Reflectance.pdf",
+            "Type": "VIEW RELATED INFORMATION",
+            "Description": "Data Set Documentation"
+          },
+          {
+            "URL": "https://data.ornldaac.earthdata.nasa.gov/s3credentials",
+            "Type": "VIEW RELATED INFORMATION",
+            "Description": "api endpoint to retrieve temporary credentials valid for same-region direct s3 access"
+          }
+        ],
+        "Projects": [
+          {
+            "ShortName": "Not provided",
+            "Campaigns": [
+              "AVIRIS"
+            ]
+          }
+        ],
+        "DataGranule": {
+          "DayNightFlag": "Both",
+          "ProductionDateTime": "2023-09-21T00:00:00.000Z",
+          "ArchiveAndDistributionInformation": [
+            {
+              "Name": "Not provided",
+              "Size": 6156.7506,
+              "SizeInBytes": "6156750600",
+              "Checksum": {
+                "Value": "ae2c70cbe665ef628b8b241aabfefcf46194ba3437b49a4b54567b45f659e16d",
+                "Algorithm": "SHA-256"
+              },
+              "SizeUnit": "MB"
+            }
+          ]
+        },
+        "Platforms": [
+          {
+            "ShortName": "NOAA Twin Otter",
+            "Instruments": [
+              {
+                "ShortName": "AVIRIS-NG"
+              }
+            ]
+          },
+          {
+            "ShortName": "NASA ER-2",
+            "Instruments": [
+              {
+                "ShortName": "AVIRIS-NG"
+              }
+            ]
+          },
+          {
+            "ShortName": "DHC-6",
+            "Instruments": [
+              {
+                "ShortName": "AVIRIS-NG"
+              }
+            ]
+          },
+          {
+            "ShortName": "B-200",
+            "Instruments": [
+              {
+                "ShortName": "AVIRIS-NG"
+              }
+            ]
+          }
+        ],
+        "MetadataSpecification": {
+          "URL": "https://cdn.earthdata.nasa.gov/umm/granule/v1.6.7",
+          "Name": "UMM-G",
+          "Version": "1.6.7"
+        }
+      }
+    },
+    {
+      "meta": {
+        "concept-type": "granule",
+        "concept-id": "G2773590985-ORNL_CLOUD",
+        "revision-id": 3,
+        "native-id": "AVIRIS-NG_L2_Reflectance.ang20220917t211723_rfl_v2aa1a_img.hdr",
+        "collection-concept-id": "C2659129205-ORNL_CLOUD",
+        "provider-id": "ORNL_CLOUD",
+        "format": "application/echo10+xml",
+        "revision-date": "2023-09-28T20:56:14.710Z"
+      },
+      "umm": {
+        "TemporalExtent": {
+          "RangeDateTime": {
+            "BeginningDateTime": "2022-09-17T21:17:23.000Z",
+            "EndingDateTime": "2022-09-17T21:27:23.000Z"
+          }
+        },
+        "GranuleUR": "AVIRIS-NG_L2_Reflectance.ang20220917t211723_rfl_v2aa1a_img.hdr",
+        "MeasuredParameters": [
+          {
+            "ParameterName": "ABSORPTION"
+          },
+          {
+            "ParameterName": "REFLECTANCE"
+          },
+          {
+            "ParameterName": "ABSORPTION"
+          }
+        ],
+        "SpatialExtent": {
+          "HorizontalSpatialDomain": {
+            "Geometry": {
+              "GPolygons": [
+                {
+                  "Boundary": {
+                    "Points": [
+                      {
+                        "Longitude": -118.4766159,
+                        "Latitude": 34.2839127
+                      },
+                      {
+                        "Longitude": -118.4632721,
+                        "Latitude": 34.2928085
+                      },
+                      {
+                        "Longitude": -118.5576401,
+                        "Latitude": 34.3728409
+                      },
+                      {
+                        "Longitude": -118.5705795,
+                        "Latitude": 34.364048
+                      },
+                      {
+                        "Longitude": -118.4766159,
+                        "Latitude": 34.2839127
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "ProviderDates": [
+          {
+            "Date": "2023-09-21T00:00:00.000Z",
+            "Type": "Insert"
+          },
+          {
+            "Date": "2023-09-28T20:44:07.000Z",
+            "Type": "Update"
+          }
+        ],
+        "CollectionReference": {
+          "ShortName": "AVIRIS-NG_L2_Reflectance_2110",
+          "Version": "1"
+        },
+        "RelatedUrls": [
+          {
+            "URL": "https://data.ornldaac.earthdata.nasa.gov/protected/aviris/AVIRIS-NG_L2_Reflectance/data/ang20220917t211723_rfl_v2aa1a_img.hdr",
+            "Type": "GET DATA",
+            "Description": "Download ang20220917t211723_rfl_v2aa1a_img.hdr"
+          },
+          {
+            "URL": "https://data.ornldaac.earthdata.nasa.gov/public/aviris/AVIRIS-NG_L2_Reflectance/data/ang20220917t211723_rfl_v2aa1a_img.hdr.sha256",
+            "Type": "GET DATA",
+            "Description": "Download ang20220917t211723_rfl_v2aa1a_img.hdr.sha256"
+          },
+          {
+            "URL": "s3://ornl-cumulus-prod-protected/aviris/AVIRIS-NG_L2_Reflectance/data/ang20220917t211723_rfl_v2aa1a_img.hdr",
+            "Type": "GET DATA VIA DIRECT ACCESS",
+            "Description": "This link provides direct download access via S3 to the granule"
+          },
+          {
+            "URL": "https://daac.ornl.gov/AVIRIS/guides/AVIRIS-NG_L2_Reflectance.html",
+            "Type": "VIEW RELATED INFORMATION",
+            "Description": "ORNL DAAC Data Set Documentation"
+          },
+          {
+            "URL": "https://doi.org/10.3334/ORNLDAAC/2110",
+            "Type": "VIEW RELATED INFORMATION",
+            "Description": "Data set Landing Page DOI URL"
+          },
+          {
+            "URL": "https://daac.ornl.gov/daacdata/aviris/AVIRIS-NG_L2_Reflectance/comp/AVIRIS-NG_L2_Reflectance.pdf",
+            "Type": "VIEW RELATED INFORMATION",
+            "Description": "Data Set Documentation"
+          },
+          {
+            "URL": "https://data.ornldaac.earthdata.nasa.gov/s3credentials",
+            "Type": "VIEW RELATED INFORMATION",
+            "Description": "api endpoint to retrieve temporary credentials valid for same-region direct s3 access"
+          }
+        ],
+        "Projects": [
+          {
+            "ShortName": "Not provided",
+            "Campaigns": [
+              "AVIRIS"
+            ]
+          }
+        ],
+        "DataGranule": {
+          "DayNightFlag": "Both",
+          "ProductionDateTime": "2023-09-21T00:00:00.000Z",
+          "ArchiveAndDistributionInformation": [
+            {
+              "Name": "Not provided",
+              "Size": 0.015131,
+              "SizeInBytes": 15131,
+              "Checksum": {
+                "Value": "27515d711665efec298904e97b455750efe92c106dc688d783d8f488b9f59885",
+                "Algorithm": "SHA-256"
+              },
+              "SizeUnit": "MB"
+            }
+          ]
+        },
+        "Platforms": [
+          {
+            "ShortName": "NOAA Twin Otter",
+            "Instruments": [
+              {
+                "ShortName": "AVIRIS-NG"
+              }
+            ]
+          },
+          {
+            "ShortName": "NASA ER-2",
+            "Instruments": [
+              {
+                "ShortName": "AVIRIS-NG"
+              }
+            ]
+          },
+          {
+            "ShortName": "DHC-6",
+            "Instruments": [
+              {
+                "ShortName": "AVIRIS-NG"
+              }
+            ]
+          },
+          {
+            "ShortName": "B-200",
+            "Instruments": [
+              {
+                "ShortName": "AVIRIS-NG"
+              }
+            ]
+          }
+        ],
+        "MetadataSpecification": {
+          "URL": "https://cdn.earthdata.nasa.gov/umm/granule/v1.6.7",
+          "Name": "UMM-G",
+          "Version": "1.6.7"
+        }
+      }
+    },
+    {
+      "meta": {
+        "concept-type": "granule",
+        "concept-id": "G2773598786-ORNL_CLOUD",
+        "revision-id": 3,
+        "native-id": "AVIRIS-NG_L2_Reflectance.ang20220917t204455_rfl_v2aa1a_img.hdr",
+        "collection-concept-id": "C2659129205-ORNL_CLOUD",
+        "provider-id": "ORNL_CLOUD",
+        "format": "application/echo10+xml",
+        "revision-date": "2023-09-28T21:03:17.182Z"
+      },
+      "umm": {
+        "TemporalExtent": {
+          "RangeDateTime": {
+            "BeginningDateTime": "2022-09-17T20:44:55.000Z",
+            "EndingDateTime": "2022-09-17T20:54:55.000Z"
+          }
+        },
+        "GranuleUR": "AVIRIS-NG_L2_Reflectance.ang20220917t204455_rfl_v2aa1a_img.hdr",
+        "MeasuredParameters": [
+          {
+            "ParameterName": "ABSORPTION"
+          },
+          {
+            "ParameterName": "REFLECTANCE"
+          },
+          {
+            "ParameterName": "ABSORPTION"
+          }
+        ],
+        "SpatialExtent": {
+          "HorizontalSpatialDomain": {
+            "Geometry": {
+              "GPolygons": [
+                {
+                  "Boundary": {
+                    "Points": [
+                      {
+                        "Longitude": -119.3340683,
+                        "Latitude": 36.1089249
+                      },
+                      {
+                        "Longitude": -119.3419495,
+                        "Latitude": 36.1242065
+                      },
+                      {
+                        "Longitude": -119.4762115,
+                        "Latitude": 36.0733223
+                      },
+                      {
+                        "Longitude": -119.4678497,
+                        "Latitude": 36.058094
+                      },
+                      {
+                        "Longitude": -119.3340683,
+                        "Latitude": 36.1089249
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "ProviderDates": [
+          {
+            "Date": "2023-09-21T00:00:00.000Z",
+            "Type": "Insert"
+          },
+          {
+            "Date": "2023-09-28T20:44:07.000Z",
+            "Type": "Update"
+          }
+        ],
+        "CollectionReference": {
+          "ShortName": "AVIRIS-NG_L2_Reflectance_2110",
+          "Version": "1"
+        },
+        "RelatedUrls": [
+          {
+            "URL": "https://data.ornldaac.earthdata.nasa.gov/protected/aviris/AVIRIS-NG_L2_Reflectance/data/ang20220917t204455_rfl_v2aa1a_img.hdr",
+            "Type": "GET DATA",
+            "Description": "Download ang20220917t204455_rfl_v2aa1a_img.hdr"
+          },
+          {
+            "URL": "https://data.ornldaac.earthdata.nasa.gov/public/aviris/AVIRIS-NG_L2_Reflectance/data/ang20220917t204455_rfl_v2aa1a_img.hdr.sha256",
+            "Type": "GET DATA",
+            "Description": "Download ang20220917t204455_rfl_v2aa1a_img.hdr.sha256"
+          },
+          {
+            "URL": "s3://ornl-cumulus-prod-protected/aviris/AVIRIS-NG_L2_Reflectance/data/ang20220917t204455_rfl_v2aa1a_img.hdr",
+            "Type": "GET DATA VIA DIRECT ACCESS",
+            "Description": "This link provides direct download access via S3 to the granule"
+          },
+          {
+            "URL": "https://daac.ornl.gov/AVIRIS/guides/AVIRIS-NG_L2_Reflectance.html",
+            "Type": "VIEW RELATED INFORMATION",
+            "Description": "ORNL DAAC Data Set Documentation"
+          },
+          {
+            "URL": "https://doi.org/10.3334/ORNLDAAC/2110",
+            "Type": "VIEW RELATED INFORMATION",
+            "Description": "Data set Landing Page DOI URL"
+          },
+          {
+            "URL": "https://daac.ornl.gov/daacdata/aviris/AVIRIS-NG_L2_Reflectance/comp/AVIRIS-NG_L2_Reflectance.pdf",
+            "Type": "VIEW RELATED INFORMATION",
+            "Description": "Data Set Documentation"
+          },
+          {
+            "URL": "https://data.ornldaac.earthdata.nasa.gov/s3credentials",
+            "Type": "VIEW RELATED INFORMATION",
+            "Description": "api endpoint to retrieve temporary credentials valid for same-region direct s3 access"
+          }
+        ],
+        "Projects": [
+          {
+            "ShortName": "Not provided",
+            "Campaigns": [
+              "AVIRIS"
+            ]
+          }
+        ],
+        "DataGranule": {
+          "DayNightFlag": "Both",
+          "ProductionDateTime": "2023-09-21T00:00:00.000Z",
+          "ArchiveAndDistributionInformation": [
+            {
+              "Name": "Not provided",
+              "Size": 0.015131,
+              "SizeInBytes": 15131,
+              "Checksum": {
+                "Value": "b8778c2b1f1bb0938fdea5b374ebfb2058d192bc3290d6b99aea041dfbc758b6",
+                "Algorithm": "SHA-256"
+              },
+              "SizeUnit": "MB"
+            }
+          ]
+        },
+        "Platforms": [
+          {
+            "ShortName": "NOAA Twin Otter",
+            "Instruments": [
+              {
+                "ShortName": "AVIRIS-NG"
+              }
+            ]
+          },
+          {
+            "ShortName": "NASA ER-2",
+            "Instruments": [
+              {
+                "ShortName": "AVIRIS-NG"
+              }
+            ]
+          },
+          {
+            "ShortName": "DHC-6",
+            "Instruments": [
+              {
+                "ShortName": "AVIRIS-NG"
+              }
+            ]
+          },
+          {
+            "ShortName": "B-200",
+            "Instruments": [
+              {
+                "ShortName": "AVIRIS-NG"
+              }
+            ]
+          }
+        ],
+        "MetadataSpecification": {
+          "URL": "https://cdn.earthdata.nasa.gov/umm/granule/v1.6.7",
+          "Name": "UMM-G",
+          "Version": "1.6.7"
+        }
+      }
+    },
+    {
+      "meta": {
+        "concept-type": "granule",
+        "concept-id": "G2773599211-ORNL_CLOUD",
+        "revision-id": 3,
+        "native-id": "AVIRIS-NG_L2_Reflectance.ang20220917t204455_rfl_v2aa1a_img.bin",
+        "collection-concept-id": "C2659129205-ORNL_CLOUD",
+        "provider-id": "ORNL_CLOUD",
+        "format": "application/echo10+xml",
+        "revision-date": "2023-09-28T21:03:47.368Z"
+      },
+      "umm": {
+        "TemporalExtent": {
+          "RangeDateTime": {
+            "BeginningDateTime": "2022-09-17T20:44:55.000Z",
+            "EndingDateTime": "2022-09-17T20:54:55.000Z"
+          }
+        },
+        "GranuleUR": "AVIRIS-NG_L2_Reflectance.ang20220917t204455_rfl_v2aa1a_img.bin",
+        "MeasuredParameters": [
+          {
+            "ParameterName": "ABSORPTION"
+          },
+          {
+            "ParameterName": "REFLECTANCE"
+          },
+          {
+            "ParameterName": "ABSORPTION"
+          }
+        ],
+        "SpatialExtent": {
+          "HorizontalSpatialDomain": {
+            "Geometry": {
+              "GPolygons": [
+                {
+                  "Boundary": {
+                    "Points": [
+                      {
+                        "Longitude": -119.3340683,
+                        "Latitude": 36.1089249
+                      },
+                      {
+                        "Longitude": -119.3419495,
+                        "Latitude": 36.1242065
+                      },
+                      {
+                        "Longitude": -119.4762115,
+                        "Latitude": 36.0733223
+                      },
+                      {
+                        "Longitude": -119.4678497,
+                        "Latitude": 36.058094
+                      },
+                      {
+                        "Longitude": -119.3340683,
+                        "Latitude": 36.1089249
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "ProviderDates": [
+          {
+            "Date": "2023-09-21T00:00:00.000Z",
+            "Type": "Insert"
+          },
+          {
+            "Date": "2023-09-28T20:44:07.000Z",
+            "Type": "Update"
+          }
+        ],
+        "CollectionReference": {
+          "ShortName": "AVIRIS-NG_L2_Reflectance_2110",
+          "Version": "1"
+        },
+        "RelatedUrls": [
+          {
+            "URL": "https://data.ornldaac.earthdata.nasa.gov/protected/aviris/AVIRIS-NG_L2_Reflectance/data/ang20220917t204455_rfl_v2aa1a_img.bin",
+            "Type": "GET DATA",
+            "Description": "Download ang20220917t204455_rfl_v2aa1a_img.bin"
+          },
+          {
+            "URL": "https://data.ornldaac.earthdata.nasa.gov/public/aviris/AVIRIS-NG_L2_Reflectance/data/ang20220917t204455_rfl_v2aa1a_img.bin.sha256",
+            "Type": "GET DATA",
+            "Description": "Download ang20220917t204455_rfl_v2aa1a_img.bin.sha256"
+          },
+          {
+            "URL": "s3://ornl-cumulus-prod-protected/aviris/AVIRIS-NG_L2_Reflectance/data/ang20220917t204455_rfl_v2aa1a_img.bin",
+            "Type": "GET DATA VIA DIRECT ACCESS",
+            "Description": "This link provides direct download access via S3 to the granule"
+          },
+          {
+            "URL": "https://daac.ornl.gov/AVIRIS/guides/AVIRIS-NG_L2_Reflectance.html",
+            "Type": "VIEW RELATED INFORMATION",
+            "Description": "ORNL DAAC Data Set Documentation"
+          },
+          {
+            "URL": "https://doi.org/10.3334/ORNLDAAC/2110",
+            "Type": "VIEW RELATED INFORMATION",
+            "Description": "Data set Landing Page DOI URL"
+          },
+          {
+            "URL": "https://daac.ornl.gov/daacdata/aviris/AVIRIS-NG_L2_Reflectance/comp/AVIRIS-NG_L2_Reflectance.pdf",
+            "Type": "VIEW RELATED INFORMATION",
+            "Description": "Data Set Documentation"
+          },
+          {
+            "URL": "https://data.ornldaac.earthdata.nasa.gov/s3credentials",
+            "Type": "VIEW RELATED INFORMATION",
+            "Description": "api endpoint to retrieve temporary credentials valid for same-region direct s3 access"
+          }
+        ],
+        "Projects": [
+          {
+            "ShortName": "Not provided",
+            "Campaigns": [
+              "AVIRIS"
+            ]
+          }
+        ],
+        "DataGranule": {
+          "DayNightFlag": "Both",
+          "ProductionDateTime": "2023-09-21T00:00:00.000Z",
+          "ArchiveAndDistributionInformation": [
+            {
+              "Name": "Not provided",
+              "Size": 5228.5625,
+              "SizeInBytes": "5228562500",
+              "Checksum": {
+                "Value": "dec16ac793f5cd009ec7808db4d02c3c3375d0d63ac42ca44ecaffa92da8c812",
+                "Algorithm": "SHA-256"
+              },
+              "SizeUnit": "MB"
+            }
+          ]
+        },
+        "Platforms": [
+          {
+            "ShortName": "NOAA Twin Otter",
+            "Instruments": [
+              {
+                "ShortName": "AVIRIS-NG"
+              }
+            ]
+          },
+          {
+            "ShortName": "NASA ER-2",
+            "Instruments": [
+              {
+                "ShortName": "AVIRIS-NG"
+              }
+            ]
+          },
+          {
+            "ShortName": "DHC-6",
+            "Instruments": [
+              {
+                "ShortName": "AVIRIS-NG"
+              }
+            ]
+          },
+          {
+            "ShortName": "B-200",
+            "Instruments": [
+              {
+                "ShortName": "AVIRIS-NG"
+              }
+            ]
+          }
+        ],
+        "MetadataSpecification": {
+          "URL": "https://cdn.earthdata.nasa.gov/umm/granule/v1.6.7",
+          "Name": "UMM-G",
+          "Version": "1.6.7"
+        }
+      }
+    },
+    {
+      "meta": {
+        "concept-type": "granule",
+        "concept-id": "G2773587768-ORNL_CLOUD",
+        "revision-id": 3,
+        "native-id": "AVIRIS-NG_L2_Reflectance.ang20220917t203742_rfl_v2aa1a_img.hdr",
+        "collection-concept-id": "C2659129205-ORNL_CLOUD",
+        "provider-id": "ORNL_CLOUD",
+        "format": "application/echo10+xml",
+        "revision-date": "2023-09-28T20:53:24.541Z"
+      },
+      "umm": {
+        "TemporalExtent": {
+          "RangeDateTime": {
+            "BeginningDateTime": "2022-09-17T20:37:42.000Z",
+            "EndingDateTime": "2022-09-17T20:47:42.000Z"
+          }
+        },
+        "GranuleUR": "AVIRIS-NG_L2_Reflectance.ang20220917t203742_rfl_v2aa1a_img.hdr",
+        "MeasuredParameters": [
+          {
+            "ParameterName": "ABSORPTION"
+          },
+          {
+            "ParameterName": "REFLECTANCE"
+          },
+          {
+            "ParameterName": "ABSORPTION"
+          }
+        ],
+        "SpatialExtent": {
+          "HorizontalSpatialDomain": {
+            "Geometry": {
+              "GPolygons": [
+                {
+                  "Boundary": {
+                    "Points": [
+                      {
+                        "Longitude": -119.5675735,
+                        "Latitude": 36.2076492
+                      },
+                      {
+                        "Longitude": -119.5711441,
+                        "Latitude": 36.2240677
+                      },
+                      {
+                        "Longitude": -119.7177505,
+                        "Latitude": 36.1987991
+                      },
+                      {
+                        "Longitude": -119.7142334,
+                        "Latitude": 36.1823807
+                      },
+                      {
+                        "Longitude": -119.5675735,
+                        "Latitude": 36.2076492
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "ProviderDates": [
+          {
+            "Date": "2023-09-21T00:00:00.000Z",
+            "Type": "Insert"
+          },
+          {
+            "Date": "2023-09-28T20:44:07.000Z",
+            "Type": "Update"
+          }
+        ],
+        "CollectionReference": {
+          "ShortName": "AVIRIS-NG_L2_Reflectance_2110",
+          "Version": "1"
+        },
+        "RelatedUrls": [
+          {
+            "URL": "https://data.ornldaac.earthdata.nasa.gov/protected/aviris/AVIRIS-NG_L2_Reflectance/data/ang20220917t203742_rfl_v2aa1a_img.hdr",
+            "Type": "GET DATA",
+            "Description": "Download ang20220917t203742_rfl_v2aa1a_img.hdr"
+          },
+          {
+            "URL": "https://data.ornldaac.earthdata.nasa.gov/public/aviris/AVIRIS-NG_L2_Reflectance/data/ang20220917t203742_rfl_v2aa1a_img.hdr.sha256",
+            "Type": "GET DATA",
+            "Description": "Download ang20220917t203742_rfl_v2aa1a_img.hdr.sha256"
+          },
+          {
+            "URL": "s3://ornl-cumulus-prod-protected/aviris/AVIRIS-NG_L2_Reflectance/data/ang20220917t203742_rfl_v2aa1a_img.hdr",
+            "Type": "GET DATA VIA DIRECT ACCESS",
+            "Description": "This link provides direct download access via S3 to the granule"
+          },
+          {
+            "URL": "https://daac.ornl.gov/AVIRIS/guides/AVIRIS-NG_L2_Reflectance.html",
+            "Type": "VIEW RELATED INFORMATION",
+            "Description": "ORNL DAAC Data Set Documentation"
+          },
+          {
+            "URL": "https://doi.org/10.3334/ORNLDAAC/2110",
+            "Type": "VIEW RELATED INFORMATION",
+            "Description": "Data set Landing Page DOI URL"
+          },
+          {
+            "URL": "https://daac.ornl.gov/daacdata/aviris/AVIRIS-NG_L2_Reflectance/comp/AVIRIS-NG_L2_Reflectance.pdf",
+            "Type": "VIEW RELATED INFORMATION",
+            "Description": "Data Set Documentation"
+          },
+          {
+            "URL": "https://data.ornldaac.earthdata.nasa.gov/s3credentials",
+            "Type": "VIEW RELATED INFORMATION",
+            "Description": "api endpoint to retrieve temporary credentials valid for same-region direct s3 access"
+          }
+        ],
+        "Projects": [
+          {
+            "ShortName": "Not provided",
+            "Campaigns": [
+              "AVIRIS"
+            ]
+          }
+        ],
+        "DataGranule": {
+          "DayNightFlag": "Both",
+          "ProductionDateTime": "2023-09-21T00:00:00.000Z",
+          "ArchiveAndDistributionInformation": [
+            {
+              "Name": "Not provided",
+              "Size": 0.015132,
+              "SizeInBytes": 15132,
+              "Checksum": {
+                "Value": "78b83ce2368e0ae2e38a5b7db3898578d27a6ab17875807d553edef182932cf2",
+                "Algorithm": "SHA-256"
+              },
+              "SizeUnit": "MB"
+            }
+          ]
+        },
+        "Platforms": [
+          {
+            "ShortName": "NOAA Twin Otter",
+            "Instruments": [
+              {
+                "ShortName": "AVIRIS-NG"
+              }
+            ]
+          },
+          {
+            "ShortName": "NASA ER-2",
+            "Instruments": [
+              {
+                "ShortName": "AVIRIS-NG"
+              }
+            ]
+          },
+          {
+            "ShortName": "DHC-6",
+            "Instruments": [
+              {
+                "ShortName": "AVIRIS-NG"
+              }
+            ]
+          },
+          {
+            "ShortName": "B-200",
+            "Instruments": [
+              {
+                "ShortName": "AVIRIS-NG"
+              }
+            ]
+          }
+        ],
+        "MetadataSpecification": {
+          "URL": "https://cdn.earthdata.nasa.gov/umm/granule/v1.6.7",
+          "Name": "UMM-G",
+          "Version": "1.6.7"
+        }
+      }
+    },
+    {
+      "meta": {
+        "concept-type": "granule",
+        "concept-id": "G2773598562-ORNL_CLOUD",
+        "revision-id": 3,
+        "native-id": "AVIRIS-NG_L2_Reflectance.ang20220917t203742_rfl_v2aa1a_img.bin",
+        "collection-concept-id": "C2659129205-ORNL_CLOUD",
+        "provider-id": "ORNL_CLOUD",
+        "format": "application/echo10+xml",
+        "revision-date": "2023-09-28T21:03:03.919Z"
+      },
+      "umm": {
+        "TemporalExtent": {
+          "RangeDateTime": {
+            "BeginningDateTime": "2022-09-17T20:37:42.000Z",
+            "EndingDateTime": "2022-09-17T20:47:42.000Z"
+          }
+        },
+        "GranuleUR": "AVIRIS-NG_L2_Reflectance.ang20220917t203742_rfl_v2aa1a_img.bin",
+        "MeasuredParameters": [
+          {
+            "ParameterName": "ABSORPTION"
+          },
+          {
+            "ParameterName": "REFLECTANCE"
+          },
+          {
+            "ParameterName": "ABSORPTION"
+          }
+        ],
+        "SpatialExtent": {
+          "HorizontalSpatialDomain": {
+            "Geometry": {
+              "GPolygons": [
+                {
+                  "Boundary": {
+                    "Points": [
+                      {
+                        "Longitude": -119.5675735,
+                        "Latitude": 36.2076492
+                      },
+                      {
+                        "Longitude": -119.5711441,
+                        "Latitude": 36.2240677
+                      },
+                      {
+                        "Longitude": -119.7177505,
+                        "Latitude": 36.1987991
+                      },
+                      {
+                        "Longitude": -119.7142334,
+                        "Latitude": 36.1823807
+                      },
+                      {
+                        "Longitude": -119.5675735,
+                        "Latitude": 36.2076492
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "ProviderDates": [
+          {
+            "Date": "2023-09-21T00:00:00.000Z",
+            "Type": "Insert"
+          },
+          {
+            "Date": "2023-09-28T20:44:07.000Z",
+            "Type": "Update"
+          }
+        ],
+        "CollectionReference": {
+          "ShortName": "AVIRIS-NG_L2_Reflectance_2110",
+          "Version": "1"
+        },
+        "RelatedUrls": [
+          {
+            "URL": "https://data.ornldaac.earthdata.nasa.gov/protected/aviris/AVIRIS-NG_L2_Reflectance/data/ang20220917t203742_rfl_v2aa1a_img.bin",
+            "Type": "GET DATA",
+            "Description": "Download ang20220917t203742_rfl_v2aa1a_img.bin"
+          },
+          {
+            "URL": "https://data.ornldaac.earthdata.nasa.gov/public/aviris/AVIRIS-NG_L2_Reflectance/data/ang20220917t203742_rfl_v2aa1a_img.bin.sha256",
+            "Type": "GET DATA",
+            "Description": "Download ang20220917t203742_rfl_v2aa1a_img.bin.sha256"
+          },
+          {
+            "URL": "s3://ornl-cumulus-prod-protected/aviris/AVIRIS-NG_L2_Reflectance/data/ang20220917t203742_rfl_v2aa1a_img.bin",
+            "Type": "GET DATA VIA DIRECT ACCESS",
+            "Description": "This link provides direct download access via S3 to the granule"
+          },
+          {
+            "URL": "https://daac.ornl.gov/AVIRIS/guides/AVIRIS-NG_L2_Reflectance.html",
+            "Type": "VIEW RELATED INFORMATION",
+            "Description": "ORNL DAAC Data Set Documentation"
+          },
+          {
+            "URL": "https://doi.org/10.3334/ORNLDAAC/2110",
+            "Type": "VIEW RELATED INFORMATION",
+            "Description": "Data set Landing Page DOI URL"
+          },
+          {
+            "URL": "https://daac.ornl.gov/daacdata/aviris/AVIRIS-NG_L2_Reflectance/comp/AVIRIS-NG_L2_Reflectance.pdf",
+            "Type": "VIEW RELATED INFORMATION",
+            "Description": "Data Set Documentation"
+          },
+          {
+            "URL": "https://data.ornldaac.earthdata.nasa.gov/s3credentials",
+            "Type": "VIEW RELATED INFORMATION",
+            "Description": "api endpoint to retrieve temporary credentials valid for same-region direct s3 access"
+          }
+        ],
+        "Projects": [
+          {
+            "ShortName": "Not provided",
+            "Campaigns": [
+              "AVIRIS"
+            ]
+          }
+        ],
+        "DataGranule": {
+          "DayNightFlag": "Both",
+          "ProductionDateTime": "2023-09-21T00:00:00.000Z",
+          "ArchiveAndDistributionInformation": [
+            {
+              "Name": "Not provided",
+              "Size": 5590.6778,
+              "SizeInBytes": "5590677800",
+              "Checksum": {
+                "Value": "8f22037be1d5b3d49a12c4194ba7616bfdf67dffc51a193bdeaf43c2e4411a14",
+                "Algorithm": "SHA-256"
+              },
+              "SizeUnit": "MB"
+            }
+          ]
+        },
+        "Platforms": [
+          {
+            "ShortName": "NOAA Twin Otter",
+            "Instruments": [
+              {
+                "ShortName": "AVIRIS-NG"
+              }
+            ]
+          },
+          {
+            "ShortName": "NASA ER-2",
+            "Instruments": [
+              {
+                "ShortName": "AVIRIS-NG"
+              }
+            ]
+          },
+          {
+            "ShortName": "DHC-6",
+            "Instruments": [
+              {
+                "ShortName": "AVIRIS-NG"
+              }
+            ]
+          },
+          {
+            "ShortName": "B-200",
+            "Instruments": [
+              {
+                "ShortName": "AVIRIS-NG"
+              }
+            ]
+          }
+        ],
+        "MetadataSpecification": {
+          "URL": "https://cdn.earthdata.nasa.gov/umm/granule/v1.6.7",
+          "Name": "UMM-G",
+          "Version": "1.6.7"
+        }
+      }
+    },
+    {
+      "meta": {
+        "concept-type": "granule",
+        "concept-id": "G2773594757-ORNL_CLOUD",
+        "revision-id": 3,
+        "native-id": "AVIRIS-NG_L2_Reflectance.ang20220917t203257_rfl_v2aa1a_img.bin",
+        "collection-concept-id": "C2659129205-ORNL_CLOUD",
+        "provider-id": "ORNL_CLOUD",
+        "format": "application/echo10+xml",
+        "revision-date": "2023-09-28T20:59:57.421Z"
+      },
+      "umm": {
+        "TemporalExtent": {
+          "RangeDateTime": {
+            "BeginningDateTime": "2022-09-17T20:32:57.000Z",
+            "EndingDateTime": "2022-09-17T20:42:57.000Z"
+          }
+        },
+        "GranuleUR": "AVIRIS-NG_L2_Reflectance.ang20220917t203257_rfl_v2aa1a_img.bin",
+        "MeasuredParameters": [
+          {
+            "ParameterName": "ABSORPTION"
+          },
+          {
+            "ParameterName": "REFLECTANCE"
+          },
+          {
+            "ParameterName": "ABSORPTION"
+          }
+        ],
+        "SpatialExtent": {
+          "HorizontalSpatialDomain": {
+            "Geometry": {
+              "GPolygons": [
+                {
+                  "Boundary": {
+                    "Points": [
+                      {
+                        "Longitude": -119.5621643,
+                        "Latitude": 36.1925125
+                      },
+                      {
+                        "Longitude": -119.5662689,
+                        "Latitude": 36.2088547
+                      },
+                      {
+                        "Longitude": -119.7100143,
+                        "Latitude": 36.1859703
+                      },
+                      {
+                        "Longitude": -119.7064514,
+                        "Latitude": 36.1695328
+                      },
+                      {
+                        "Longitude": -119.5621643,
+                        "Latitude": 36.1925125
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "ProviderDates": [
+          {
+            "Date": "2023-09-21T00:00:00.000Z",
+            "Type": "Insert"
+          },
+          {
+            "Date": "2023-09-28T20:44:07.000Z",
+            "Type": "Update"
+          }
+        ],
+        "CollectionReference": {
+          "ShortName": "AVIRIS-NG_L2_Reflectance_2110",
+          "Version": "1"
+        },
+        "RelatedUrls": [
+          {
+            "URL": "https://data.ornldaac.earthdata.nasa.gov/protected/aviris/AVIRIS-NG_L2_Reflectance/data/ang20220917t203257_rfl_v2aa1a_img.bin",
+            "Type": "GET DATA",
+            "Description": "Download ang20220917t203257_rfl_v2aa1a_img.bin"
+          },
+          {
+            "URL": "https://data.ornldaac.earthdata.nasa.gov/public/aviris/AVIRIS-NG_L2_Reflectance/data/ang20220917t203257_rfl_v2aa1a_img.bin.sha256",
+            "Type": "GET DATA",
+            "Description": "Download ang20220917t203257_rfl_v2aa1a_img.bin.sha256"
+          },
+          {
+            "URL": "s3://ornl-cumulus-prod-protected/aviris/AVIRIS-NG_L2_Reflectance/data/ang20220917t203257_rfl_v2aa1a_img.bin",
+            "Type": "GET DATA VIA DIRECT ACCESS",
+            "Description": "This link provides direct download access via S3 to the granule"
+          },
+          {
+            "URL": "https://daac.ornl.gov/AVIRIS/guides/AVIRIS-NG_L2_Reflectance.html",
+            "Type": "VIEW RELATED INFORMATION",
+            "Description": "ORNL DAAC Data Set Documentation"
+          },
+          {
+            "URL": "https://doi.org/10.3334/ORNLDAAC/2110",
+            "Type": "VIEW RELATED INFORMATION",
+            "Description": "Data set Landing Page DOI URL"
+          },
+          {
+            "URL": "https://daac.ornl.gov/daacdata/aviris/AVIRIS-NG_L2_Reflectance/comp/AVIRIS-NG_L2_Reflectance.pdf",
+            "Type": "VIEW RELATED INFORMATION",
+            "Description": "Data Set Documentation"
+          },
+          {
+            "URL": "https://data.ornldaac.earthdata.nasa.gov/s3credentials",
+            "Type": "VIEW RELATED INFORMATION",
+            "Description": "api endpoint to retrieve temporary credentials valid for same-region direct s3 access"
+          }
+        ],
+        "Projects": [
+          {
+            "ShortName": "Not provided",
+            "Campaigns": [
+              "AVIRIS"
+            ]
+          }
+        ],
+        "DataGranule": {
+          "DayNightFlag": "Both",
+          "ProductionDateTime": "2023-09-21T00:00:00.000Z",
+          "ArchiveAndDistributionInformation": [
+            {
+              "Name": "Not provided",
+              "Size": 5334.5745,
+              "SizeInBytes": "5334574500",
+              "Checksum": {
+                "Value": "85f10f4b2d42f30eae38c85a0f098e182a8dfeb714417e19565ccd3f0a87be95",
+                "Algorithm": "SHA-256"
+              },
+              "SizeUnit": "MB"
+            }
+          ]
+        },
+        "Platforms": [
+          {
+            "ShortName": "NOAA Twin Otter",
+            "Instruments": [
+              {
+                "ShortName": "AVIRIS-NG"
+              }
+            ]
+          },
+          {
+            "ShortName": "NASA ER-2",
+            "Instruments": [
+              {
+                "ShortName": "AVIRIS-NG"
+              }
+            ]
+          },
+          {
+            "ShortName": "DHC-6",
+            "Instruments": [
+              {
+                "ShortName": "AVIRIS-NG"
+              }
+            ]
+          },
+          {
+            "ShortName": "B-200",
+            "Instruments": [
+              {
+                "ShortName": "AVIRIS-NG"
+              }
+            ]
+          }
+        ],
+        "MetadataSpecification": {
+          "URL": "https://cdn.earthdata.nasa.gov/umm/granule/v1.6.7",
+          "Name": "UMM-G",
+          "Version": "1.6.7"
+        }
+      }
+    }
+  ]
+}

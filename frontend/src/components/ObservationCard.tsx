@@ -51,7 +51,10 @@ export function ObservationCard({ result, selected, onToggle }: ObservationCardP
         </span>
         <span className="mt-2 flex flex-wrap items-center gap-1.5">
           <SensorBadge sensor={result.sensor} />
-          <Chip>{result.pixelSizeM} m pixels</Chip>
+          <Chip title={result.pixelSizeApproximate ? APPROXIMATE_PIXEL_SIZE_NOTE : undefined}>
+            {result.pixelSizeApproximate ? '~' : ''}
+            {result.pixelSizeM} m pixels
+          </Chip>
           <Chip>{result.bands} bands</Chip>
           {result.cloudCoverPercent !== null && (
             <Chip>{Math.round(result.cloudCoverPercent)}% cloud</Chip>
@@ -64,9 +67,17 @@ export function ObservationCard({ result, selected, onToggle }: ObservationCardP
   )
 }
 
-function Chip({ children }: { children: ReactNode }) {
+const APPROXIMATE_PIXEL_SIZE_NOTE =
+  'A typical value for this sensor, not this scene\u2019s own: its true pixel size varies by flight.'
+
+function Chip({ children, title }: { children: ReactNode; title?: string }) {
   return (
-    <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-600">{children}</span>
+    <span
+      title={title}
+      className="rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-600"
+    >
+      {children}
+    </span>
   )
 }
 
@@ -80,7 +91,12 @@ function Details({ result }: { result: SearchResult }) {
     ['Location', formatCoordinates(result.center)],
     ['Collected', formatDate(result.collectedOn)],
     ['Sensor', result.sensor],
-    ['Spatial resolution', `${result.pixelSizeM} m per pixel`],
+    [
+      'Spatial resolution',
+      result.pixelSizeApproximate
+        ? `about ${result.pixelSizeM} m per pixel (typical for ${result.sensor}; varies by flight)`
+        : `${result.pixelSizeM} m per pixel`,
+    ],
     ['Spectral resolution', `${result.bands} bands, ${minNm}–${maxNm} nm`],
     ['Archive', result.archive],
   ]

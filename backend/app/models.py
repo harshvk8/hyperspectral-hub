@@ -58,6 +58,13 @@ class Observation(Model):
         description="Outline of the scene: its corners in order, without repeating the first."
     )
     pixel_size_m: float = Field(description="Ground size of one pixel, in metres.")
+    pixel_size_approximate: bool = Field(
+        default=False,
+        description=(
+            "True when pixel_size_m is a typical value for the sensor rather than this scene's "
+            "own: so far only AVIRIS-NG, whose pixels vary by the aircraft's altitude."
+        ),
+    )
     bands: int = Field(description="Number of spectral bands.")
     wavelength_nm: tuple[float, float] = Field(
         description="Shortest and longest wavelength covered, in nanometres."

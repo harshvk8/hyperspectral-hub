@@ -18,6 +18,7 @@ WEBSITE_FIELDS = {
     "collectedAt",
     "footprint",
     "pixelSizeM",
+    "pixelSizeApproximate",
     "bands",
     "wavelengthNm",
     "cloudCoverPercent",
@@ -64,6 +65,7 @@ def test_results_have_the_websites_shape(api_with, cmr):
     assert set(result["center"]) == {"lat", "lon"}
     assert result["place"].endswith("° W")
     assert (result["pixelSizeM"], result["bands"], result["wavelengthNm"]) == (60, 285, [380, 2500])
+    assert result["pixelSizeApproximate"] is False
     assert result["distanceKm"] == 0
     assert result["datasetUrl"] == "https://doi.org/10.5067/EMIT/EMITL2ARFL.002"
     assert [(file["label"], file["sizeBytes"]) for file in result["files"]] == [
@@ -83,6 +85,31 @@ def test_results_have_the_websites_shape(api_with, cmr):
         "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-public/EMITL2ARFL.002/"
         "EMIT_L2A_RFL_002_20240325T223340/EMIT_L2A_RFL_002_20240325T223340.png"
     )
+
+
+def test_an_aviris_ng_result_has_the_websites_shape_too(api_with, cmr):
+    results = search(api_with, cmr, {"sensors": ["AVIRIS-NG"]}).json()
+    assert {result["id"] for result in results} == {
+        "AVIRIS-NG_L2_Reflectance.ang20220917t211723_rfl_v2aa1a_img",
+        "AVIRIS-NG_L2_Reflectance.ang20220917t204455_rfl_v2aa1a_img",
+        "AVIRIS-NG_L2_Reflectance.ang20220917t203742_rfl_v2aa1a_img",
+        "AVIRIS-NG_L2_Reflectance.ang20220917t203257_rfl_v2aa1a_img",
+    }
+
+    newest = next(r for r in results if r["id"].endswith("211723_rfl_v2aa1a_img"))
+    assert set(newest) == WEBSITE_FIELDS
+    assert newest["sensor"] == "AVIRIS-NG"
+    assert newest["archive"] == "NASA ORNL DAAC"
+    assert (newest["pixelSizeM"], newest["bands"], newest["wavelengthNm"]) == (4, 425, [380, 2510])
+    assert newest["pixelSizeApproximate"] is True
+    assert (newest["cloudCoverPercent"], newest["solarZenithDeg"]) == (None, None)
+    assert newest["previewUrl"] is None
+    assert newest["datasetUrl"] == "https://doi.org/10.3334/ORNLDAAC/2110"
+    assert [file["label"] for file in newest["files"]] == ["Reflectance data", "Header file"]
+
+    # CMR hadn't indexed this flight line's header file yet, so it keeps just the one file.
+    headerless = next(r for r in results if r["id"].endswith("203257_rfl_v2aa1a_img"))
+    assert [file["label"] for file in headerless["files"]] == ["Reflectance data"]
 
 
 def test_results_come_closest_first(api_with, cmr):
@@ -107,8 +134,9 @@ def test_dates_count_by_the_day_a_scene_was_collected(api_with, cmr):
 
 
 def test_without_a_place_there_is_no_distance_and_newest_comes_first(api_with, cmr):
+    # 6 EMIT scenes plus the 4 saved AVIRIS-NG flight lines.
     results = search(api_with, cmr, {}).json()
-    assert [result["distanceKm"] for result in results] == [None] * 6
+    assert [result["distanceKm"] for result in results] == [None] * 10
     dates = [result["collectedOn"] for result in results]
     assert dates == sorted(dates, reverse=True)
 
@@ -117,11 +145,11 @@ def test_without_a_place_there_is_no_distance_and_newest_comes_first(api_with, c
     "body",
     [
         {"sensors": ["PRISMA", "EnMAP"]},
-        {"maxPixelSizeM": 30},
-        {"minBands": 300},
+        {"maxPixelSizeM": 1},  # Finer than EMIT's 60 m and AVIRIS-NG's nominal 4 m.
+        {"minBands": 500},  # More than EMIT's 285 and AVIRIS-NG's 425.
     ],
 )
-def test_filters_emit_cannot_meet_find_nothing_without_asking_nasa(api_with, cmr, body):
+def test_filters_no_sensor_can_meet_find_nothing_without_asking_nasa(api_with, cmr, body):
     response = search(api_with, cmr, body)
     assert response.status_code == 200
     assert response.json() == []
@@ -131,6 +159,11 @@ def test_filters_emit_cannot_meet_find_nothing_without_asking_nasa(api_with, cmr
 def test_filters_emit_meets_still_search(api_with, cmr):
     body = {"sensors": ["PRISMA", "EMIT"], "maxPixelSizeM": 60, "minBands": 285}
     assert len(search(api_with, cmr, body).json()) == 6
+
+
+def test_filters_aviris_ng_meets_still_search(api_with, cmr):
+    body = {"sensors": ["PRISMA", "AVIRIS-NG"], "maxPixelSizeM": 4, "minBands": 425}
+    assert len(search(api_with, cmr, body).json()) == 4
 
 
 @pytest.mark.parametrize(

@@ -44,8 +44,9 @@ async def search(
     query: SearchQuery, client: Annotated[httpx2.AsyncClient, Depends(http_client)]
 ) -> list[SearchResult]:
     """
-    Finds hyperspectral scenes around a place, with the website's filters. Only NASA's EMIT is
-    connected so far, and at most 100 scenes come back: the newest ones, closest first.
+    Finds hyperspectral scenes around a place, with the website's filters. NASA's EMIT and
+    AVIRIS-NG are connected so far, and at most 100 scenes come back: the newest ones, closest
+    first.
     """
     try:
         return await search_observations(client, query)

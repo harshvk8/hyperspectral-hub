@@ -30,6 +30,17 @@ def _wrap(lon: float) -> float:
     return ((lon + 180) % 360) - 180
 
 
+def place_name(center: Coordinates) -> str:
+    """
+    None of the archives searched here give scenes a place name, so a scene's place is its
+    centre, written the way the website writes coordinates (formatCoordinates in
+    frontend/src/utils/format.ts).
+    """
+    latitude = f"{abs(center.lat):.2f}° {'N' if center.lat >= 0 else 'S'}"
+    longitude = f"{abs(center.lon):.2f}° {'E' if center.lon >= 0 else 'W'}"
+    return f"{latitude}, {longitude}"
+
+
 def distance_to_footprint_km(point: Coordinates, footprint: list[Position]) -> float:
     """Distance in km from a point to a footprint: 0 when the point is inside it."""
     # Work on a flat local map (km east and north of the point). That is accurate enough for the

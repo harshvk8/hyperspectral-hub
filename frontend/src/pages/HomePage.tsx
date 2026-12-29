@@ -10,6 +10,9 @@ import { useSearchForm } from '@/hooks/useSearchForm'
 /**
  * The main screen: filters on the left, matching observations in the middle, and a map on the
  * right. Below the `xl` breakpoint the three stack, with the map between filters and results.
+ * Above it, the map always fills the rest of the width; the two side columns widen a little past
+ * about 1920px so they don't look stranded on a large or fullscreen display, but stop widening
+ * well before the map would be crowded out.
  */
 export function HomePage() {
   const form = useSearchForm()
@@ -30,7 +33,7 @@ export function HomePage() {
   return (
     <div className="flex min-h-svh flex-col xl:h-svh">
       <AppHeader />
-      <main className="grid flex-1 grid-cols-1 xl:min-h-0 xl:grid-cols-[22rem_24rem_minmax(0,1fr)] xl:grid-rows-[minmax(0,1fr)]">
+      <main className="grid flex-1 grid-cols-1 xl:min-h-0 xl:grid-cols-[clamp(22rem,18vw,30rem)_clamp(24rem,20vw,34rem)_minmax(0,1fr)] xl:grid-rows-[minmax(0,1fr)]">
         <SearchPanel
           form={form}
           onPickExample={pickExample}

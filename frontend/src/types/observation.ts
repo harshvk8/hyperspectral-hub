@@ -38,6 +38,8 @@ export interface Observation {
   footprint: readonly Position[]
   /** Ground size of one pixel, in metres. */
   pixelSizeM: number
+  /** True when pixelSizeM is a typical value for the sensor rather than this scene's own. */
+  pixelSizeApproximate: boolean
   /** Number of spectral bands. */
   bands: number
   /** Shortest and longest wavelength covered, in nanometres. */
